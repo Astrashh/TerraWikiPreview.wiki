@@ -1,0 +1,59 @@
+*This section is incomplete*
+
+This section overviews the many options available to adjust world generation in your new config.
+
+In this section, we will go through the typical workflow involved in making changes to a pack, and cover some basic
+changes to the world generation.
+
+# Pack structure
+
+Terra configuration packs can be divided into sub-folders each containing different configuration file types. 
+
+* [`pack.yml`](./pack.yml-Options)
+
+    If you
+    followed [[Creating-a-pack]], then you should already be familiar with the `pack.yml` file. The pack manifest controls
+    broad scale things like how biomes are arranged, and defines things integral to a pack.
+
+* `biomes`
+* `carving`
+* `flora`
+* `ores`
+* `palettes`
+* `structures`
+    * `trees`
+    * `structures`
+    * `loot`
+    * `data`
+
+# Adjusting the Generator
+
+Terra has a vast amount of options for configuring world generation from the ground up.
+This tutorial will begin at the largest scale, then narrow down into finer aspects of generation.
+Before diving into config development.
+
+# Reloading your pack
+
+When adjusting your configuration, you might think that you will need to restart your whole server for any changes to
+take effect. This is not the case with Terra and you can simply reload your configurations live while the server is
+running. If your server is in debug mode (which is covered in [[Creating-a-pack]]), simply run `/te reload` to reload
+all configurations.
+
+> Note: You will still need to generate new chunks after reloading to preview any changes!
+
+
+## Managing individual Biomes
+
+Biomes have several components, See [[Biome-Configuration]] for details. Some introduction of components here:
+
+### Surface formation
+
+Minecraft worlds are dimensioned by X, Y and Z coordinates. Y is the height, the other two are North-South (X) and East-West (Z). Terra uses a so-called [noise function](./My-First-Noise-Equation) that calculates how the world looks like. 
+
+### Water level
+
+Biomes by default have a water level at height 62 and will fill the empty area below that height with water (except caves of course). If you do not want to have any water level in your biome, add 
+
+    ocean:
+      level: -1
+to the biome config.
