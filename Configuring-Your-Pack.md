@@ -20,9 +20,7 @@ broad scale things like how biomes are arranged, and defines things integral to 
 </details>
 
 <details>
-<summary>
-
-:file_folder: <code>biomes</code></summary>
+<summary>:file_folder: <code>biomes</code></summary>
 
 The folder containing all your biome configurations.
 [Biome Configuration](./Biome-Configuration.md)
