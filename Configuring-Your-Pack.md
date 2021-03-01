@@ -10,11 +10,9 @@ changes to the world generation.
 Terra configuration packs can be divided into sub-folders each containing different configuration file types. 
 
 <details>
-
-
 <summary>:page_facing_up: pack.yml</summary>
 
-If you followed [[Creating-a-pack]], then you should already be familiar with pack.yml. The pack manifest controls
+If you followed [Creating a Pack](./tutorials/Creating-a-Pack.md), then you should already be familiar with pack.yml. The pack manifest controls
 broad scale things like how biomes are arranged, and defines things integral to a pack.
 
 [Pack Manifest](./pack.yml-Options) documentation
@@ -22,25 +20,59 @@ broad scale things like how biomes are arranged, and defines things integral to 
 </details>
 
 <details>
-
 <summary>:file_folder: biomes</summary>
 
-    The folder containing all your biome configurations.
+The folder containing all your biome configurations.
+[Biome Configuration](./Biome-Configuration.md)
+
 </details>
 
 <details>
 <summary>:file_folder: carving</summary>
 
+[Carving Configuration](./Carver-Configuration.md)
+
 </details>
 
-`flora`
-`ores`
-`palettes`
-`structures`
-    `trees`
-    `structures`
-    `loot`
-    `data`
+<details>
+<summary>:file_folder: flora</summary>
+
+[Flora Configuration](./Carver-Configuration.md)
+
+</details>
+<details>
+<summary>:file_folder: ores</summary>
+
+[Ore Configuration](./Ore-Configuration.md)
+
+</details>
+<details>
+<summary>:file_folder: palettes</summary>
+
+[Palette Configuration](./Flora-Configuration.md)
+
+</details>
+
+<details>
+<summary>:file_folder: structures</summary>
+
+* :file_folder:`trees`
+
+    [Tree Configuration](./Tree-Configuration.md)
+
+* :file_folder:`structures`
+  
+    [Structure Configuration](./Structure-Configuration.md)
+
+* :file_folder:`loot`
+
+    Loot tables
+
+* :file_folder:`data`
+
+    [Terrascript](./TerraScript.md)
+
+</details>
 
 # Adjusting the Generator
 
