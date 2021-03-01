@@ -10,7 +10,9 @@ changes to the world generation.
 Terra configuration packs can be divided into sub-folders each containing different configuration file types. 
 
 <details>
-<summary>:page_facing_up: `pack.yml`</summary>
+<summary>
+
+:page_facing_up: `pack.yml`</summary>
 
 If you followed [Creating a Pack](./tutorials/Creating-a-Pack.md), then you should already be familiar with pack.yml. The pack manifest controls
 broad scale things like how biomes are arranged, and defines things integral to a pack.
@@ -20,13 +22,13 @@ broad scale things like how biomes are arranged, and defines things integral to 
 </details>
 
 <details>
-<summary>:file_folder: `biomes`</summary>
-<p>
+<summary>
+
+:file_folder: `biomes`</summary>
 
 The folder containing all your biome configurations.
 [Biome Configuration](./Biome-Configuration.md)
 
-</p>
 </details>
 
 <details>
