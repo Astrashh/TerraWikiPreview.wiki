@@ -15,15 +15,16 @@ Terra configuration packs can be divided into sub-folders each containing differ
 If you followed [Creating a Pack](./tutorials/Creating-a-Pack.md), then you should already be familiar with pack.yml. The pack manifest controls
 broad scale things like how biomes are arranged, and defines things integral to a pack.
 
-[Pack Manifest](./pack.yml-Options) documentation
+> [Pack Manifest](./pack.yml-Options) documentation
 
 </details>
 
 <details>
 <summary>:file_folder: <code>biomes</code></summary><br>
 
-The folder containing all your biome configurations.
-[Biome Configuration](./Biome-Configuration.md)
+The folder containing all your biome configurations. Biome configs within this folder can contained within sub-folders for organisation!
+
+> [Biome Configuration](./Biome-Configuration.md) documentation
 
 </details>
 
