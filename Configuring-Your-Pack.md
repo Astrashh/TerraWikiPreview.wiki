@@ -10,7 +10,7 @@ changes to the world generation.
 Terra configuration packs can be divided into sub-folders each containing different configuration file types. 
 
 <details>
-<summary>:page_facing_up: <code>pack.yml</code></summary>
+<summary>:page_facing_up: <code>pack.yml</code></summary><br>
 
 If you followed [Creating a Pack](./tutorials/Creating-a-Pack.md), then you should already be familiar with pack.yml. The pack manifest controls
 broad scale things like how biomes are arranged, and defines things integral to a pack.
@@ -20,7 +20,7 @@ broad scale things like how biomes are arranged, and defines things integral to 
 </details>
 
 <details>
-<summary>:file_folder: <code>biomes</code></summary>
+<summary>:file_folder: <code>biomes</code></summary><br>
 
 The folder containing all your biome configurations.
 [Biome Configuration](./Biome-Configuration.md)
@@ -28,33 +28,33 @@ The folder containing all your biome configurations.
 </details>
 
 <details>
-<summary>:file_folder: <code>carving</code></summary>
+<summary>:file_folder: <code>carving</code></summary><br>
 
 [Carving Configuration](./Carver-Configuration.md)
 
 </details>
 
 <details>
-<summary>:file_folder: <code>flora</code></summary>
+<summary>:file_folder: <code>flora</code></summary><br>
 
 [Flora Configuration](./Carver-Configuration.md)
 
 </details>
 <details>
-<summary>:file_folder: <code>ores</code></summary>
+<summary>:file_folder: <code>ores</code></summary><br>
 
 [Ore Configuration](./Ore-Configuration.md)
 
 </details>
 <details>
-<summary>:file_folder: <code>palettes</code></summary>
+<summary>:file_folder: <code>palettes</code></summary><br>
 
 [Palette Configuration](./Flora-Configuration.md)
 
 </details>
 
 <details>
-<summary>:file_folder: <code>structures</code></summary>
+<summary>:file_folder: <code>structures</code></summary><br>
 
 * :file_folder:`trees`
 
