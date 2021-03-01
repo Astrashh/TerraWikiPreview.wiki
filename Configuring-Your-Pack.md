@@ -9,22 +9,38 @@ changes to the world generation.
 
 Terra configuration packs can be divided into sub-folders each containing different configuration file types. 
 
-* [`pack.yml`](./pack.yml-Options)
+<details>
 
-    If you
-    followed [[Creating-a-pack]], then you should already be familiar with the `pack.yml` file. The pack manifest controls
-    broad scale things like how biomes are arranged, and defines things integral to a pack.
 
-* `biomes`
-* `carving`
-* `flora`
-* `ores`
-* `palettes`
-* `structures`
-    * `trees`
-    * `structures`
-    * `loot`
-    * `data`
+<summary>:page_facing_up: pack.yml</summary>
+
+If you followed [[Creating-a-pack]], then you should already be familiar with pack.yml. The pack manifest controls
+broad scale things like how biomes are arranged, and defines things integral to a pack.
+
+[Pack Manifest](./pack.yml-Options) documentation
+
+</details>
+
+<details>
+
+<summary>:file_folder: biomes</summary>
+
+    The folder containing all your biome configurations.
+</details>
+
+<details>
+<summary>:file_folder: carving</summary>
+
+</details>
+
+`flora`
+`ores`
+`palettes`
+`structures`
+    `trees`
+    `structures`
+    `loot`
+    `data`
 
 # Adjusting the Generator
 
