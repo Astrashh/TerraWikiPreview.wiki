@@ -16,7 +16,7 @@ If you followed [Creating a Pack](./tutorials/Creating-a-Pack.md), then you shou
 broad scale things like how biomes are arranged, and defines things integral to a pack.
 
 > [Pack Manifest](./pack.yml-Options) documentation
-
+---
 </details>
 
 <details>
@@ -25,7 +25,7 @@ broad scale things like how biomes are arranged, and defines things integral to 
 The folder containing all your biome configurations. Biome configs within this folder can contained within sub-folders for organisation!
 
 > [Biome Configuration](./Biome-Configuration.md) documentation
-
+---
 </details>
 
 <details>
