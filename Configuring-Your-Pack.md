@@ -1,4 +1,6 @@
-*This section is incomplete*
+```diff
+! This section is incomplete
+```
 
 This section overviews the many options available to adjust world generation in your new config.
 
