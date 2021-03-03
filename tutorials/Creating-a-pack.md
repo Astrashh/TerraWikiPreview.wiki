@@ -26,7 +26,7 @@ with Terra installed.
     debug: true
     ```
 
-3. Duplicate an existing pack to server as a template:
+3. Duplicate an existing pack to serve as a template:
 
     1. Navigate to the packs directory located at `plugins/Terra/packs`
 

@@ -11,7 +11,8 @@ If you aren't sure where to get started with creating a pack, check out [Creatin
 
 # Pack structure
 
-Terra configuration packs can be divided into sub-folders each containing different configuration file types. 
+Terra configuration packs can be divided into sub-folders each containing different configuration file types. Please
+expand 
 
 <details>
 <summary>:page_facing_up: <code>pack.yml</code></summary><br>
@@ -93,8 +94,24 @@ The folder containing
 </details>
 
 ### Sub-folders
-Many configuration files within pack sub-directories such as the `/biomes` and `/ores` folders can be further nested in user-defined folders for organization.
-
+Many configuration files within pack sub-directories such as the `/biomes` and `/ores` folders can be further nested in user-defined folders for organization. For example, here is what an organized biome folder might look like:
+```diff
+# Terra defined folders
+pack
+└ biomes
+# User defined folders
+  └ land
+    └ hot
+      └ desert.yml
+    └ temperate
+      └ forest.yml
+      └ plains.yml
+    └ cold
+      └ tundra.yml
+  └ water
+    └ ocean.yml
+    └ river.yml
+```
 
 # Adjusting the Generator
 
