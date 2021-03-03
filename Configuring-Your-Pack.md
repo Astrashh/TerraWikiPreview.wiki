@@ -5,6 +5,8 @@ This section overviews the many options available to adjust world generation in 
 In this section, we will go through the typical workflow involved in making changes to a pack, and cover some basic
 changes to the world generation.
 
+If you aren't sure where to get started with creating a pack, check out [Creating a Pack](./tutorials/Creating-a-Pack)
+
 # Pack structure
 
 Terra configuration packs can be divided into sub-folders each containing different configuration file types. 
@@ -14,8 +16,8 @@ Terra configuration packs can be divided into sub-folders each containing differ
 
 >[Pack Manifest](./pack.yml-Options) documentation
 
-If you followed [Creating a Pack](./tutorials/Creating-a-Pack.md), then you should already be familiar with pack.yml. The pack manifest controls
-broad scale things like how biomes are arranged, and defines things integral to a pack.
+If you followed [Creating a Pack](./tutorials/Creating-a-Pack), then you should already be familiar with pack.yml. The pack manifest controls broad scale things like how biomes are arranged, and defines things integral to a pack such as
+the author, version and pack name.
 
 
 ---
@@ -24,17 +26,23 @@ broad scale things like how biomes are arranged, and defines things integral to 
 <details>
 <summary>:file_folder: <code>biomes</code></summary><br>
 
-The folder containing all your biome configurations. Biome configs within this folder can contained within sub-folders for organisation!
+>[Biome Configuration](./Biome-Configuration.md) documentation
 
-> [Biome Configuration](./Biome-Configuration.md) documentation
+The `biomes` folder contains all your biome configurations.
+
+Biome configs within this folder can be contained within arbitrary [sub-folders](#sub-folders).
+
 ---
 </details>
 
 <details>
 <summary>:file_folder: <code>carving</code></summary><br>
 
-[Carving Configuration](./Carver-Configuration.md)
+>[Carving Configuration](./Carver-Configuration.md)
 
+The folder containing 
+
+---
 </details>
 
 <details>
@@ -76,6 +84,10 @@ The folder containing all your biome configurations. Biome configs within this f
     [Terrascript](./TerraScript.md)
 
 </details>
+
+### Sub-folders
+Many configuration files within pack sub-directories such as the `/biomes` and `/ores` folders can be further nested in user-defined folders for organization.
+
 
 # Adjusting the Generator
 
