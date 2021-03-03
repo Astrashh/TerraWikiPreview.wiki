@@ -1,11 +1,13 @@
+```diff
+! NOTE: This section is incomplete, and might contain outdated information!
+```
+
 # Preface
 
 This guide will outline the process of starting a new Terra configuration pack.  
 This guide assumes that you have an understanding of how to set up and configure minecraft servers.
 
 If you haven't already, check out [Config Packs](./Config-Packs) for more information on config packs before continuing.
-
-> This guide is a work in progress. It is likely to be out of date.
 
 # Preparation
 
