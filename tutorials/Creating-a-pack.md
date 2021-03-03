@@ -16,7 +16,7 @@ as a base, and setting up a workspace for working with packs. Before you begin, 
 with Terra installed.
 
 ```diff
-! Do not follow the following steps on any production server. This guide may be destructive to any live environment!
+- Do not follow the following steps on any production server. This guide may be destructive to any live environment!
 ```
 
 1. If you haven't already, start up your test server and ensure the plugin loads correctly.
