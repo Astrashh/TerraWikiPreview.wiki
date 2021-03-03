@@ -1,5 +1,5 @@
 ```diff
-! This section is incomplete
+! NOTE: This section is incomplete, and might contain outdated information!
 ```
 
 This section overviews the many options available to adjust world generation in your new config.
@@ -21,14 +21,13 @@ Terra configuration packs can be divided into sub-folders each containing differ
 If you followed [Creating a Pack](./tutorials/Creating-a-Pack), then you should already be familiar with pack.yml. The pack manifest controls broad scale things like how biomes are arranged, and defines things integral to a pack such as
 the author, version and pack name.
 
-
 ---
 </details>
 
 <details>
 <summary>:file_folder: <code>biomes</code></summary><br>
 
->[Biome Configuration](./Biome-Configuration.md) documentation
+>[Biome Configuration](./Biome-Configuration) documentation
 
 The `biomes` folder contains all your biome configurations.
 
@@ -40,7 +39,7 @@ Biome configs within this folder can be contained within arbitrary [sub-folders]
 <details>
 <summary>:file_folder: <code>carving</code></summary><br>
 
->[Carving Configuration](./Carver-Configuration.md)
+>[Carving Configuration](./Carver-Configuration) documentation
 
 The folder containing 
 
@@ -50,20 +49,25 @@ The folder containing
 <details>
 <summary>:file_folder: <code>flora</code></summary><br>
 
-[Flora Configuration](./Carver-Configuration.md)
+>[Flora Configuration](./Carver-Configuration) documentation
 
+---
 </details>
+
 <details>
 <summary>:file_folder: <code>ores</code></summary><br>
 
-[Ore Configuration](./Ore-Configuration.md)
+>[Ore Configuration](./Ore-Configuration) documentation
 
+---
 </details>
+
 <details>
 <summary>:file_folder: <code>palettes</code></summary><br>
 
-[Palette Configuration](./Flora-Configuration.md)
+>[Palette Configuration](./Flora-Configuration) documentation
 
+---
 </details>
 
 <details>
@@ -71,11 +75,11 @@ The folder containing
 
 * :file_folder:`trees`
 
-    [Tree Configuration](./Tree-Configuration.md)
+    >[Tree Configuration](./Tree-Configuration) documentation
 
 * :file_folder:`structures`
   
-    [Structure Configuration](./Structure-Configuration.md)
+    >[Structure Configuration](./Structure-Configuration) documentation
 
 * :file_folder:`loot`
 
@@ -83,8 +87,9 @@ The folder containing
 
 * :file_folder:`data`
 
-    [Terrascript](./TerraScript.md)
+    >[Terrascript](./TerraScript) documentation
 
+---
 </details>
 
 ### Sub-folders
