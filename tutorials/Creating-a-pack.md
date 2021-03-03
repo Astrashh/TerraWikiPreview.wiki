@@ -15,10 +15,9 @@ This section goes over the basic setup for a Terra configuration pack, including
 as a base, and setting up a workspace for working with packs. Before you begin, ensure you have a suitable test server
 with Terra installed.
 
->```diff
->-! DO NOT FOLLOW THE FOLLOWING STEPS ON ANY LIVE PRODUCTION SERVER !-
->-!          THIS GUIDE IS INTENDED FOR TEST SERVERS ONLY           !-
->```
+```diff
+-! Do not follow the following steps on any live production environment !-
+```
 
 1. If you haven't already, start up your test server and ensure the plugin loads correctly.
 
