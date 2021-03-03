@@ -100,16 +100,16 @@ Many configuration files within pack sub-directories such as the `/biomes` and `
 pack
 └ biomes
 # User defined folders
-  └ land
-    └ hot
-      └ desert.yml
-    └ temperate
-      └ forest.yml
-      └ plains.yml
-    └ cold
-      └ tundra.yml
+  ├ land
+  │ ├ hot
+  │ │ └ desert.yml
+  │ ├ temperate
+  │ │ ├ forest.yml
+  │ │ └ plains.yml
+  │ └ cold
+  │   └ tundra.yml
   └ water
-    └ ocean.yml
+    ├ ocean.yml
     └ river.yml
 ```
 
