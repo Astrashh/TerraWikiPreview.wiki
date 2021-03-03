@@ -7,7 +7,7 @@ This section overviews the many options available to adjust world generation in 
 In this section, we will go through the typical workflow involved in making changes to a pack, and cover some basic
 changes to the world generation.
 
-If you aren't sure where to get started with creating a pack, check out [Creating a Pack](./tutorials/Creating-a-Pack)
+If you aren't sure where to get started with creating a pack, check out [Creating a Pack](creating-a-pack).
 
 # Pack structure
 
