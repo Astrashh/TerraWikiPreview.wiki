@@ -58,7 +58,7 @@ outlined here, please refer to [Creating a Terra World](./Creating-a-Terra-World
 
 2. If you missed it above, please make a backup of the `world` folder in your server directory.
 
-    >*If you're using a fresh server you won't need to worry about this*.
+    >*If you're using a fresh server you won't need to worry about this*!
 
 3. Configure your server's world to use the new config as a generator:
     1. Navigate to the `bukkit.yml` file which is also contained within your server directory, and open it with any text
@@ -96,4 +96,4 @@ If you followed the steps correctly without any errors, then you have successful
 #### Where can I go from here?
 
 If you would like to continue learning more about Terra, or would like to see what else you can get out of it, please
-continue on to the [Configuration Packs](./Config-Packs) page!
+continue on to the [Config Packs](./Config-Packs) page!
