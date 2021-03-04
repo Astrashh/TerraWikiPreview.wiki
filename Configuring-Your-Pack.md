@@ -74,13 +74,17 @@ If you want to configure your own flora, you would do it in this folder. Alterna
 
 > The `ore` folder contains user-defined [Ore Configurations](./Ore-Configuration).
 
+Ore configurations determine how various individual deposits of blocks behave. Aspects like what block deposits are made of, and how large deposits are can be controlled here. Note that ore configurations pertain to how singular deposits behave, meaning that aspects like *where* and *how frequent* deposits are not handled in this folder (Those factors are defined within biomes).
+
+Another thing to note is that aspects like dirt and granite pockets are also defined here, meaning that ore configurations are not specific to just ores.
+
 ---
 </details>
 
 <details>
 <summary>:file_folder: <code>palettes</code></summary><br>
 
-The `palettes` folder contains user-defined [Palette Configurations](./Palette-Configuration).
+>The `palettes` folder contains user-defined [Palette Configurations](./Palette-Configuration).
 
 ---
 </details>
@@ -110,7 +114,7 @@ The `structure` folder contains several Terra defined sub-directories as follows
 </details>
 
 ### Sub-folders
-Many configuration files within pack sub-directories such as the `/biomes` and `/ores` folders can be further nested in user-defined folders for organization. For example, here is what an organized biome folder structure might look like:
+Just about every configuration file within each pack sub-directory can be further nested in user-defined folders for organization. This can be very useful for pack development as it will make files much easier to locate and edit, and is good practice to make things neater. For example, here is what an organized biome folder structure might look like:
 ```diff
 # Terra defined folders
 pack
