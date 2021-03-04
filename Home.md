@@ -2,7 +2,7 @@
 
 ### Welcome to the Terra Wiki!
 
-<br>
+---
 
 #### What is Terra?
 Terra is an incredibly powerful free & open-source data-driven, platform-agnostic world generator. It provides the tools that allow you to create a world exactly to your specifications.

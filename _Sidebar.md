@@ -1,5 +1,5 @@
+###### ABOUT
 [Home](./)
-###### About
 [Config Packs](./Config-Packs)  
 [Creating a Pack](./Creating-a-Pack)  
 [Configuring Your Pack](./Configuring-Your-Pack)  
@@ -7,7 +7,7 @@
 [Biome Selection](./Biome-Selection)  
 [Included Trees](./Terra-Tree-Types)  
 [Included Flora](./Included-Flora)  
-###### General Configuration
+###### GENERAL CONFIGURATION
 [Pack Configuration](./pack.yml-Options)  
 [Biome Configuration](./Biome-Configuration)  
 [Palette Configuration](./Palette-Configuration)  
@@ -16,14 +16,14 @@
 [Flora Configuration](./Flora-Configuration)  
 [Tree Configuration](./Tree-Configuration)  
 [Structure Configuration](./Structure-Configuration)  
-###### Other Configuration
+###### OTHER CONFIGURATION
 [Noise Configuration](./Noise-Options)  
 [Biome Pipeline](./Biome-Pipeline)  
-###### TerraScript
+###### TERRASCRIPT
 [TerraScript Basics](./TerraScript)  
 [TerraScript Syntax](./TerraScript-Syntax)  
 [TerraScript Functions](./TerraScript-Functions)  
-###### Tutorials
+###### TUTORIALS
 [Noise Equation](./My-First-Noise-Equation)  
 [Advanced Noise Equations](./Multi-layered-Noise-Equations)  
 [Working with Structures](./Working-With-Structures)  
@@ -31,5 +31,5 @@
 [List o' Noise Equations](./List-o'-Noise-Equations)  
 [Weighted Pools](./Weighted-Pools)  
 [Using Custom Blocks](./Custom-Blocks)  
-###### Noise & Functions
+###### NOISE & FUNCTIONS
 [Functions & Variables](./Functions-and-Variables)  
