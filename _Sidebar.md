@@ -18,7 +18,10 @@
 [List o' Noise Equations](./List-o'-Noise-Equations)  
 
 [Biome Selection](./Biome-Selection)  
-[Using Custom Blocks](./Custom-Blocks)  
+[Using Custom Blocks](./Custom-Blocks) 
+
+---
+
 #### DOCUMENTATION
 ###### CONFIGURATION FILES
 [Pack Configuration](./pack.yml-Options)  
