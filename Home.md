@@ -1,7 +1,6 @@
 <img align="left" width="64" height="64" src="images/terra_logo.png">
 
 ### Welcome to the Terra Wiki!
-<br>
 
 ---
 
