@@ -1,19 +1,23 @@
 #### ABOUT
 [Home](./)  
+###### GUIDES
 [Quick Start Guide](./Quick-Start-Guide)  
 [Config Packs](./Config-Packs)  
 [Creating a Pack](./Creating-a-Pack)  
 [Configuring Your Pack](./Configuring-Your-Pack)  
+
+[Weighted Pools](./Weighted-Pools)  
 [Block Palettes](./Block-Palettes)  
-[Biome Selection](./Biome-Selection)  
+
 [TerraScript](./TerraScript)  
-###### TUTORIALS
+[Working with Structures](./Working-With-Structures)  
+
+[Noise](./Noise)  
 [Noise Equation](./My-First-Noise-Equation)  
 [Advanced Noise Equations](./Multi-layered-Noise-Equations)  
-[Working with Structures](./Working-With-Structures)  
-[Noise](./Noise)  
 [List o' Noise Equations](./List-o'-Noise-Equations)  
-[Weighted Pools](./Weighted-Pools)  
+
+[Biome Selection](./Biome-Selection)  
 [Using Custom Blocks](./Custom-Blocks)  
 #### DOCUMENTATION
 ###### CONFIGURATION FILES
