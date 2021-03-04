@@ -11,15 +11,15 @@ If you aren't sure where to get started with creating a pack, check out [Creatin
 
 # Pack structure
 
-Terra configuration packs can be divided into sub-folders each containing different configuration file types. Please
-expand 
+Terra configuration packs can be divided into sub-folders each containing different configuration file types. You can
+expand the following sections to read descriptions of each:
 
 <details>
 <summary>:page_facing_up: <code>pack.yml</code></summary><br>
 
 >[Pack Manifest](./pack.yml-Options) documentation
 
-If you followed [Creating a Pack](./tutorials/Creating-a-Pack), then you should already be familiar with pack.yml. The pack manifest controls broad scale things like how biomes are arranged, and defines things integral to a pack such as
+If you followed [Creating a Pack](./Creating-a-Pack), then you should already be familiar with pack.yml. The pack manifest controls broad scale things like how biomes are arranged, and defines things integral to a pack such as
 the author, version and pack name.
 
 ---
@@ -28,11 +28,7 @@ the author, version and pack name.
 <details>
 <summary>:file_folder: <code>biomes</code></summary><br>
 
->[Biome Configuration](./Biome-Configuration) documentation
-
-The `biomes` folder contains all your biome configurations.
-
-Biome configs within this folder can be contained within arbitrary [sub-folders](#sub-folders).
+The `biomes` folder contains user-defined [Biome Configurations](./Biome-Configuration).
 
 ---
 </details>
@@ -40,9 +36,7 @@ Biome configs within this folder can be contained within arbitrary [sub-folders]
 <details>
 <summary>:file_folder: <code>carving</code></summary><br>
 
->[Carving Configuration](./Carver-Configuration) documentation
-
-The folder containing 
+The `carving` folder contains user-defined [Carving Configurations](./Carver-Configuration).
 
 ---
 </details>
@@ -50,7 +44,7 @@ The folder containing
 <details>
 <summary>:file_folder: <code>flora</code></summary><br>
 
->[Flora Configuration](./Carver-Configuration) documentation
+The `flora` folder contains user-defined [Flora Configurations](./Flora-Configuration).
 
 ---
 </details>
@@ -58,7 +52,7 @@ The folder containing
 <details>
 <summary>:file_folder: <code>ores</code></summary><br>
 
->[Ore Configuration](./Ore-Configuration) documentation
+The `ore` folder contains user-defined [Ore Configurations](./Ore-Configuration).
 
 ---
 </details>
@@ -66,13 +60,15 @@ The folder containing
 <details>
 <summary>:file_folder: <code>palettes</code></summary><br>
 
->[Palette Configuration](./Flora-Configuration) documentation
+The `palettes` folder contains user-defined [Palette Configurations](./Palette-Configuration).
 
 ---
 </details>
 
 <details>
 <summary>:file_folder: <code>structures</code></summary><br>
+
+The `structure` folder contains several Terra defined sub-directories as follows:
 
 * :file_folder:`trees`
 
@@ -94,7 +90,7 @@ The folder containing
 </details>
 
 ### Sub-folders
-Many configuration files within pack sub-directories such as the `/biomes` and `/ores` folders can be further nested in user-defined folders for organization. For example, here is what an organized biome folder might look like:
+Many configuration files within pack sub-directories such as the `/biomes` and `/ores` folders can be further nested in user-defined folders for organization. For example, here is what an organized biome folder structure might look like:
 ```diff
 # Terra defined folders
 pack
