@@ -2,10 +2,8 @@
 ! NOTE: This section is incomplete, and might contain outdated information!
 ```
 
-```diff
-@@ NOTE: This guide is intended for the Bukkit version of Terra. @@
-@@ Guides will be written for other platforms when they mature.  @@
-```
+> NOTE: This guide is intended for the Bukkit version of Terra.
+> Guides will be written for other platforms once they mature.
 
 #### Tutorial stuff here
 
