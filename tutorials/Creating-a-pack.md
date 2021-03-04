@@ -9,6 +9,9 @@ This guide assumes that you have an understanding of how to set up and configure
 
 If you haven't already, check out [Config Packs](./Config-Packs) for more information on config packs before continuing.
 
+Creating a pack can be a complicated process, so if you get stuck at any stage, or need some clarification, be sure to **ask for help** if
+you need it! We'll be happy to help you in our [Discord server](https://discord.gg/PXUEbbF).
+
 # Preparation
 
 This section goes over the basic setup for a Terra configuration pack, including duplicating an existing pack to serve

@@ -24,6 +24,10 @@ To get started with Terra, take a look at our [Quick Start Guide](./Quick-Start-
 
 
 ---
+### Community & Support
+
+If you are unsure about anything or need clarification regarding Terra, you can contact us in our [Discord server](https://discord.gg/PXUEbbF)!
+
 
 ### Translated Wikis
 ##### Chinese
