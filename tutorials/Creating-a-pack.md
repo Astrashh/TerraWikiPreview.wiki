@@ -51,7 +51,7 @@ out the [Quick Start Guide](./Quick-Start-Guide) before continuing.
     ###### EDITOR TIP
 
     > We highly recommend using a text editor like VSCode that provides support for YAML syntax highlighting and file
-    > browsing support!
+    > browsing support, as it will make things much more streamlined and easy for you, the config editor!
 
 5. Set up a new ID for your new pack
 
