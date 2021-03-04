@@ -1,5 +1,5 @@
 ###### ABOUT
-[Home](./)
+[Home](./)  
 [Config Packs](./Config-Packs)  
 [Creating a Pack](./Creating-a-Pack)  
 [Configuring Your Pack](./Configuring-Your-Pack)  
