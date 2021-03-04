@@ -114,7 +114,7 @@ The `structure` folder contains several Terra defined sub-directories as follows
 </details>
 
 ### Sub-folders
-Just about every configuration file within each pack sub-directory can be further nested in user-defined folders for organization. This can be very useful for pack development as it will make files much easier to locate and edit, and is good practice to make things neater. For example, here is what an organized biome folder structure might look like:
+Just about every configuration file within each pack sub-directory can be further nested in user-defined folders for organization. This can be very useful for pack development as it will make files much easier to locate and edit, and is a good practice to do to make things neater. For example, here is what an organized biome folder structure might look like:
 ```diff
 # Terra defined folders
 pack
@@ -139,11 +139,11 @@ Terra has a vast amount of options for configuring world generation from the gro
 This tutorial will begin at the largest scale, then narrow down into finer aspects of generation.
 Before diving into config development.
 
-# Reloading your pack
+# Reloading edits
 
 When adjusting your configuration, you might think that you will need to restart your whole server for any changes to
 take effect. This is not the case with Terra and you can simply reload your configurations live while the server is
-running. If your server is in debug mode (which is covered in [[Creating-a-pack]]), simply run `/te reload` to reload
+running. If your server is in debug mode (which is covered in [Creating a Pack](./Creating-a-Pack)), simply run `/te reload` to reload
 all configurations.
 
 > Note: You will still need to generate new chunks after reloading to preview any changes!
