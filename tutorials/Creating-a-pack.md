@@ -22,7 +22,7 @@ as a base, and setting up a workspace for working with packs. Before you begin, 
 with Terra installed.
 
 ```diff
--! Do not follow the following steps on any live production environment !-
+! Do not follow the following steps on any live production environment !
 ```
 
 1. If you haven't already, start up your test server and ensure the plugin has been set up correctly, otherwise check
@@ -84,6 +84,11 @@ your new config pack!
 
 #### Let's Recap
 
-You now have a copy of the default or template config , called `EXAMPLE`. It's running on your test server, and is
+You now have a copy of the default ortemplate config , called `EXAMPLE`. It's running on your test server, and is
 assigned to the
 overworld. You have a workspace in VS Code set up to work on this new config.
+
+### Onwards!
+
+Once you have successfully set up your own Terra config pack, you may continue to the
+[Configuring Your Pack](./Configuring-Your-Pack) page, where we will cover how to manipulate packs.
