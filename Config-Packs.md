@@ -5,6 +5,10 @@ based, and define all the necessary components to create a
 complete world generator with Terra. Users may install multiple config packs simultaneously, allowing the use of
 multiple Terra-based generators on the same server.
 
+#### Where can I find config packs?
+
+You can find a list of community made Terra configuration packs on our [Community Packs](./Community-Packs) page.
+
 #### How do I install a pack?
 
 Config packs can be installed similarly to resource packs, which is a fairly straight forward process. First, download
@@ -46,18 +50,7 @@ If your pack has loaded correctly, then you should see this message in console:
 >If you are unable to install the pack, and have attempted to fix any issues, please feel free to shoot us a message on
 >our [Discord server](https://discord.gg/PXUEbbF) and provide any relevant error logs!
 
-#### What if I don't want to configure everything myself?
-
-Simple, use Config packs! Config packs contain everything that defines how Terra will generate a world, packaged up
-neatly into one bundle. The base plugin includes the `DEFAULT` config pack which contains a basic framework for config
-developers, but is also suitable for use as is. Servers can also run several packs at a time, with as many worlds able
-to use any installed pack as you'd like! Check out [Config Packs](./Config-Packs) for more information.
-
 #### How can I make my own pack?
 
 If you wish to work on making your own config pack, take a look at our [Creating a Pack](./Creating-a-Pack) guide which
 outlines everything you need to know to get started creating your own customized Terra worlds.
-
-#### Creating a Custom Config Pack
-
-To use Terra to its full potential, you will probably want to create a custom config pack.
