@@ -93,7 +93,7 @@ If you followed the steps correctly without any errors, then you have successful
 >shoot us a message on our [Discord server](https://discord.gg/PXUEbbF) and provide any relevant information and or
 >full server logs!
 
-#### Where can I go from here?
+### Where can I go from here?
 
 If you would like to continue learning more about Terra, or would like to see what else you can get out of it, please
 continue on to the [Config Packs](./Config-Packs) page!

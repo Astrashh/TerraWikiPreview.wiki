@@ -2,7 +2,7 @@
 ! This section is incomplete !
 ```
 
-# Preface
+### Preface
 
 This guide will outline the process of creating a new Terra configuration pack.
 
@@ -15,7 +15,7 @@ Terra's components if you want to create beautiful worlds.
 Creating a pack can be a complicated process, so if you get stuck at any stage, or need some clarification, be sure to
 **ask for help** if you need it! We'll be happy to help you in our [Discord server](https://discord.gg/PXUEbbF).
 
-# Preparation
+### Preparation
 
 This section goes over the basic setup for a Terra configuration pack, including duplicating an existing pack to serve
 as a base, and setting up a workspace for working with packs. Before you begin, ensure you have a suitable test server
@@ -28,13 +28,13 @@ with Terra installed.
 1. If you haven't already, start up your test server and ensure the plugin has been set up correctly, otherwise check
 out the [Quick Start Guide](./Quick-Start-Guide) before continuing.
 
-1. Open `plugins/Terra/config.yml` in a text editor, and set debug to true like so:
+2. Open `plugins/Terra/config.yml` in a text editor, and set debug to true like so:
 
     ```yaml
     debug: true
     ```
 
-2. Duplicate an existing pack to serve as a template:
+3. Duplicate an existing pack to serve as a template:
 
     1. Navigate to the packs directory located at `plugins/Terra/packs`
 
@@ -46,12 +46,12 @@ out the [Quick Start Guide](./Quick-Start-Guide) before continuing.
 
     3. Rename this new folder whatever want, this tutorial will call the new config folder `example`.
 
-3. Open the new pack directory in a text editor of your choice.
+4. Open the new pack directory in a text editor of your choice.
 
     > We highly recommend using a text editor like VSCode that provides support for YAML syntax highlighting and file
     browsing support!
 
-4. Set up a new ID for your new pack:
+5. Set up a new ID for your new pack:
 
     1. In your text editor, open up `pack.yml`, found in the root directory of the new config pack.
 
@@ -82,7 +82,7 @@ config, as well as the `author` to your username like so:
 7. Stop your test server, delete the `world` folder, and start your server again. Your test server will now be using
 your new config pack!
 
-## Let's Recap
+#### Let's Recap
 
 You now have a copy of the default or template config , called `EXAMPLE`. It's running on your test server, and is
 assigned to the
