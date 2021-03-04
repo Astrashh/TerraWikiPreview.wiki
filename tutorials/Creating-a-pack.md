@@ -4,10 +4,12 @@
 
 # Preface
 
-This guide will outline the process of starting a new Terra configuration pack.  
+This guide will outline the process of creating a new Terra configuration pack.  
 This guide assumes that you have an understanding of how to set up and configure minecraft servers.
 
 If you haven't already, check out [Config Packs](./Config-Packs) for more information on config packs before continuing.
+
+While Terra has a very intuitive config system, this does **not** mean creating a decent config is an easy task! Procedural world generation contains a lot of moving parts and you will *need to put in effort* towards understanding Terra's components if you want to create beautiful worlds.
 
 Creating a pack can be a complicated process, so if you get stuck at any stage, or need some clarification, be sure to **ask for help** if
 you need it! We'll be happy to help you in our [Discord server](https://discord.gg/PXUEbbF).
