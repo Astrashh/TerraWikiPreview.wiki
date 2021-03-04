@@ -27,13 +27,13 @@ If your pack has loaded correctly, then you should see this message in console:
 [XX:XX:XX INFO]: [Terra] <PACK NAME> <PACK VERSION> by <AUTHOR> loaded in XXXX.XXXXms.
 ```
 
-##### TROUBLESHOOTING
+###### TROUBLESHOOTING PACK INSTALLATION
 
-If your pack failed to load, console will display an error message outlining why the pack failed to load. Be sure to
-read through the error and double check if you have made a mistake anywhere.
-
+>If your pack failed to load, console will display an error message outlining why the pack failed to load. Be sure to
+>read through the error and double check if you have made a mistake anywhere.
+>
 > If you're unzipping a pack into a folder, ensure that pack.yml is contained within that folder, and not nested inside
-another folder like so:
+>another folder like so:
 >
 > ```diff
 > + CORRECT
@@ -42,9 +42,9 @@ another folder like so:
 > - INCORRECT
 > <PACK NAME>/<FOLDER>/pack.yml
 > ```
-
-If you are unable to install the pack, and have attempted to fix any issues, please feel free to shoot us a message on
-our [Discord server](https://discord.gg/PXUEbbF) and provide any relevant error logs!
+>
+>If you are unable to install the pack, and have attempted to fix any issues, please feel free to shoot us a message on
+>our [Discord server](https://discord.gg/PXUEbbF) and provide any relevant error logs!
 
 #### What if I don't want to configure everything myself?
 
