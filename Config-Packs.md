@@ -1,9 +1,11 @@
-Config packs define a Terra world generator. They are YAML-based, and define all the necessary components to create a
+#### What exactly is a config pack?
+
+Config packs are a group of configuration files define a Terra world generator. These configuration files are YAML based, and define all the necessary components to create a
 complete world generator with Terra. Users may install multiple config packs simultaneously, allowing the use of
 multiple Terra-based generators on the same server.  
-Config packs occupy the directory `plugins/Terra/packs/`. 
+Config packs occupy the directory `plugins/Terra/packs/`.
 
-## Installing a Config Pack
+#### How do I install a pack?
 Installing a config pack is easy! First, download your config pack, and place it in the `plugins/Terra/packs/`
 directory. Then, open `bukkit.yml` (found in the root directory of your server), and add the following lines to the
 end of the file:
