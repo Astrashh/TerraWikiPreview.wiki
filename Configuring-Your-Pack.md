@@ -1,5 +1,5 @@
 ```diff
-! NOTE: This section is incomplete, and might contain outdated information!
+! This section is incomplete !
 ```
 
 This section overviews the many options available to adjust world generation in your new config.

@@ -1,5 +1,5 @@
 ```diff
-! NOTE: This section is incomplete, and might contain outdated information!
+! This section is incomplete !
 ```
 
 > NOTE: This guide is intended for the **Bukkit** version of Terra. Guides will be written for other platforms once they

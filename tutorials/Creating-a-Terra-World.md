@@ -1,5 +1,5 @@
 ```diff
-! NOTE: This section is incomplete, and might contain outdated information!
+! This section is incomplete !
 ```
 
 ### How Terra handles worlds
