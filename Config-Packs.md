@@ -27,8 +27,11 @@ If your pack failed to load, console will display an error message outlining why
 
 > If you're unzipping a pack into a folder, ensure that pack.yml is contained within that folder, and not nested inside another folder like so:
 > ```diff
-> + <PACK NAME>/pack.yml
-> - <PACK NAME>/<FOLDER>/pack.yml
+> + CORRECT
+> <PACK NAME>/pack.yml
+> 
+> - INCORRECT
+> <PACK NAME>/<FOLDER>/pack.yml
 > ```
 
 If you are unable to install the pack, and have attempted to fix any issues, please feel free to shoot us a message on our [Discord server](https://discord.gg/PXUEbbF) and provide any relevant error logs!
