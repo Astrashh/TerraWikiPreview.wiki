@@ -31,7 +31,7 @@ installed correctly:
 This means that the plugin has loaded successfully, and that the *default* **Configuration Pack** has been unpacked and
 loaded correctly without issues.
 
-##### TROUBLESHOOTING
+###### TROUBLESHOOTING INSTALLATION
 
 If the plugin, or `DEFAULT` pack failed to load, console will display an error message outlining what went wrong. Be
 sure to read through the error and double check if you have made a mistake anywhere.
@@ -84,7 +84,7 @@ outlined here, please refer to [Creating a Terra World](./Creating-a-Terra-World
 
 If you followed the steps correctly without any errors, then you have successfully set up a server with Terra!
 
-##### TROUBLESHOOTING
+###### TROUBLESHOOTING WORLD SETUP
 
 In the case that you run into issues during the world set up process, be sure to check you have followed each step
 correctly. Check for any errors in console and try to interpret what the issue might be.
