@@ -35,7 +35,7 @@ loaded correctly without issues.
 
 >If the plugin, or `DEFAULT` pack failed to load, console will display an error message outlining what went wrong. Be
 >sure to read through the error and double check if you have made a mistake anywhere.
-
+>
 >If you are unable to install plugin successfully, and have attempted to fix any issues yourself, please feel free to
 >shoot us a message on our [Discord server](https://discord.gg/PXUEbbF) and provide any relevant error logs!
 
@@ -88,7 +88,7 @@ If you followed the steps correctly without any errors, then you have successful
 
 >In the case that you run into issues during the world set up process, be sure to check you have followed each step
 >correctly. Check for any errors in console and try to interpret what the issue might be.
-
+>
 >Again you are unable to set up a world successfully, and have attempted to fix any issues yourself, please feel free to
 >shoot us a message on our [Discord server](https://discord.gg/PXUEbbF) and provide any relevant information and or
 >full server logs!
