@@ -48,10 +48,12 @@ out the [Quick Start Guide](./Quick-Start-Guide) before continuing.
 
 4. Open the new pack directory in a text editor of your choice.
 
-    > We highly recommend using a text editor like VSCode that provides support for YAML syntax highlighting and file
-    browsing support!
+    ###### EDITOR TIP
 
-5. Set up a new ID for your new pack:
+    > We highly recommend using a text editor like VSCode that provides support for YAML syntax highlighting and file
+    > browsing support!
+
+5. Set up a new ID for your new pack
 
     1. In your text editor, open up `pack.yml`, found in the root directory of the new config pack.
 
@@ -84,9 +86,12 @@ your new config pack!
 
 #### Let's Recap
 
-You now have a copy of the default ortemplate config , called `EXAMPLE`. It's running on your test server, and is
-assigned to the
-overworld. You have a workspace in VS Code set up to work on this new config.
+* You now have a copy of the default / template config, called `EXAMPLE`.
+
+* The pack is running on your test server, and the default world is assigned to the
+generate using the pack.
+
+* You have a workspace in a [suitable text-editor](#editor-tip) set up to work on this new config.
 
 ### Onwards!
 
