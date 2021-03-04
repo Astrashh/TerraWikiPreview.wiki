@@ -2,21 +2,41 @@
 ! NOTE: This section is incomplete, and might contain outdated information!
 ```
 
-> NOTE: This guide is intended for the **Bukkit** version of Terra.
->
-> Guides will be written for other platforms once they mature.
+> NOTE: This guide is intended for the **Bukkit** version of Terra. Guides will be written for other platforms once they
+> mature.
 
-#### Tutorial stuff here
+> If you have already installed Terra or know how to install Bukkit plugins, you can skip to
+> [Setting up a World](#set-up-a-world).
 
-> *If you have already installed Terra, you can skip to* [Setting up a World](#set-up-a-world).
+### 1. Download & Installation
 
-##### Download plugin
+You can download the latest stable Terra Bukkit release from the SpigotMC website
+[here](https://www.spigotmc.org/resources/terra.85151/).
 
-##### Install the plugin
+Once you have downloaded the `.jar` file from Spigot, simply place the file your `plugins` folder located inside your
+server root. Once the plugin has been installed start your server up.
 
-###### Ensure installation iz good
+> If your server is already running, **do not under any circumstances use the /reload command, or any third party plugin
+> to reload your server,** simply restart the server instead!
 
-##### Set up a world
+Once the the server has restarted, check your console log for the following line:
+
+```none
+[XX:XX:XX INFO]: [Terra] DEFAULT vX.X.X by dfsek loaded in XXXX.XXXXms.
+```
+
+This means that the plugin has loaded successfully, and that the *default* **Configuration Pack** has been unpacked and
+loaded correctly without issues.
+
+##### TROUBLESHOOTING
+
+If the plugin, or `DEFAULT` pack failed to load, console will display an error message outlining what went wrong. Be
+sure to read through the error and double check if you have made a mistake anywhere.
+
+If you are unable to install plugin successfully, and have attempted to fix any issues yourself, please feel free to
+shoot us a message on our [Discord server](https://discord.gg/PXUEbbF) and provide any relevant error logs!
+
+### 2. Setting up a World
 
 ###### Bukkit.yml setup
 
