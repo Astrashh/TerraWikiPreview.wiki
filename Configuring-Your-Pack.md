@@ -19,8 +19,8 @@ expand the following sections to read descriptions of each:
 
 >[Pack Manifest](./pack.yml-Options) documentation
 
-If you followed [Creating a Pack](./Creating-a-Pack), then you should already be familiar with pack.yml. The pack manifest controls broad scale things like how biomes are arranged, and defines things integral to a pack such as
-the author, version and pack name.
+If you followed [Creating a Pack](./Creating-a-Pack), then you should already be familiar with pack.yml. The pack manifest controls broad scale things like *how biomes are arranged*, and defines things integral to a pack such as
+the *author, version and pack name*.
 
 ---
 </details>
@@ -28,7 +28,14 @@ the author, version and pack name.
 <details>
 <summary>:file_folder: <code>biomes</code></summary><br>
 
-The `biomes` folder contains user-defined [Biome Configurations](./Biome-Configuration).
+> The `biomes` folder contains user-defined [Biome Configurations](./Biome-Configuration).
+
+Aside from pack.yml, you will probably be configuring the bulk of your work inside this folder, as it contains
+everything that makes biomes unique.
+
+Biomes generally take many assets defined in other folders (or even other biomes!) and combines them together to
+define a singular unique biome. Many biomes can share aspects such as the blocks that make up the landscape, what
+trees within the biome, and how ores spawn etc. For a full list of biome parameters you can check out the [Biome Configuration](./Biome-Configuration) documentation.
 
 ---
 </details>
@@ -36,7 +43,11 @@ The `biomes` folder contains user-defined [Biome Configurations](./Biome-Configu
 <details>
 <summary>:file_folder: <code>carving</code></summary><br>
 
-The `carving` folder contains user-defined [Carving Configurations](./Carver-Configuration).
+> The `carving` folder contains user-defined [Carver Configurations](./Carver-Configuration).
+
+Carver configurations define the behaviour of basic caves in Terra. Biomes can pick and choose which carvers they
+take from this folder to use when generating.
+If you want to change how caves look, then is the folder to go to.
 
 ---
 </details>
@@ -44,7 +55,16 @@ The `carving` folder contains user-defined [Carving Configurations](./Carver-Con
 <details>
 <summary>:file_folder: <code>flora</code></summary><br>
 
-The `flora` folder contains user-defined [Flora Configurations](./Flora-Configuration).
+> The `flora` folder contains user-defined [Flora Configurations](./Flora-Configuration).
+
+Flora configurations define aspects like grass and flowers that will be used within biome configurations, but can also
+be generalized to other aspects of generation such as sugarcane, lily-pads, water springs etc.
+
+Flora is generally configured to be a block or stack of blocks that only spawns under certain conditions. For example
+sugarcane would only generate on grass and sand that is adjacent to water, and can only replace air blocks. You can
+think of flora like a *post-processor*.
+
+If you want to configure your own flora, you would do it in this folder. Alternatively, Terra also provides various [preset flora configs](./Included-Flora) included within the plugin.
 
 ---
 </details>
@@ -52,7 +72,7 @@ The `flora` folder contains user-defined [Flora Configurations](./Flora-Configur
 <details>
 <summary>:file_folder: <code>ores</code></summary><br>
 
-The `ore` folder contains user-defined [Ore Configurations](./Ore-Configuration).
+> The `ore` folder contains user-defined [Ore Configurations](./Ore-Configuration).
 
 ---
 </details>
