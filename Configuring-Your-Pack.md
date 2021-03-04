@@ -9,7 +9,7 @@ changes to the world generation.
 
 If you aren't sure where to get started with creating a pack, check out [Creating a Pack](./Creating-a-Pack).
 
-# Pack structure
+### Pack structure
 
 Terra configuration packs can be divided into sub-folders each containing different configuration file types. You can
 expand the following sections to read descriptions of each:
@@ -120,7 +120,7 @@ The `structure` folder contains several Terra defined sub-directories as follows
 ---
 </details>
 
-## Sub-folders
+#### Sub-folders
 
 Just about every configuration file within each pack sub-directory can be further nested in user-defined folders for
 organization. This can be very useful for pack development as it will make files much easier to locate and edit, and is
@@ -144,13 +144,13 @@ pack
     └ river.yml
 ```
 
-# Adjusting the Generator
+### Adjusting the Generator
 
 Terra has a vast amount of options for configuring world generation from the ground up.
 This tutorial will begin at the largest scale, then narrow down into finer aspects of generation.
 Before diving into config development.
 
-# Reloading edits
+### Reloading edits
 
 When adjusting your configuration, you might think that you will need to restart your whole server for any changes to
 take effect. This is not the case with Terra and you can simply reload your configurations live while the server is
@@ -159,17 +159,17 @@ running. If your server is in debug mode (which is covered in [Creating a Pack](
 
 > Note: You will still need to generate new chunks after reloading to preview any changes!
 
-## Managing individual Biomes
+### Managing individual Biomes
 
 Biomes have several components, See [[Biome-Configuration]] for details. Some introduction of components here:
 
-### Surface formation
+#### Surface formation
 
 Minecraft worlds are dimensioned by X, Y and Z coordinates. Y is the height, the other two are North-South (X) and
 East-West (Z). Terra uses a so-called [noise function](./My-First-Noise-Equation) that calculates how the world looks
 like.
 
-### Water level
+#### Water level
 
 Biomes by default have a water level at height 62 and will fill the empty area below that height with water (except
 caves of course). If you do not want to have any water level in your biome, add
