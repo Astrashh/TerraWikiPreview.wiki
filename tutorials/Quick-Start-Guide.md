@@ -2,10 +2,13 @@
 ! NOTE: This section is incomplete, and might contain outdated information!
 ```
 
-> NOTE: This guide is intended for the Bukkit version of Terra.
+> NOTE: This guide is intended for the **Bukkit** version of Terra.
+>
 > Guides will be written for other platforms once they mature.
 
 #### Tutorial stuff here
+
+> *If you have already installed Terra, you can skip to* [Setting up a World](#set-up-a-world).
 
 ##### Download plugin
 
