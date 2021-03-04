@@ -6,7 +6,7 @@
 > mature.
 
 > If you have already installed Terra or know how to install Bukkit plugins, you can skip to
-> [Setting up a World](#set-up-a-world).
+> [Setting up a World](#setting-up-a-world).
 
 ### Download & Installation
 
