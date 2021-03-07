@@ -2,6 +2,14 @@
 ! This section is incomplete !
 ```
 
+###### CONTENTS
+
+- [Anatomy of a Pack](#anatomy-of-a-pack)
+  - [Pack Structure](#pack-structure)
+  - [Sub-folders](#sub-folders)
+- [Adjusting the Generator](#adjusting-the-generator)
+  - [Reloading edits](#reloading-edits)
+
 This section overviews the many options available to adjust world generation in your new config.
 
 In this section, we will go through the typical workflow involved in making changes to a pack, and cover some basic
@@ -9,9 +17,15 @@ changes to the world generation.
 
 If you aren't sure where to get started with creating a pack, check out [Creating a Pack](./Creating-a-Pack).
 
-### Pack structure
+### Anatomy of a Pack
 
-Terra configuration packs can be divided into sub-folders each containing different configuration file types. You can
+Terra configuration packs can be divided into sub-folders each containing different configuration file types. Every pack
+will require an assigned ID, used for setting up world generators and loading everything correctly. If you have already
+read through [Creating a Pack](./Creating-a-Pack), then you should already know how to set up the ID for a pack.
+
+#### Pack Structure
+
+Here is what to expect when looking inside a Terra config pack. You can
 expand the following sections to read descriptions of each:
 
 <details>
@@ -146,10 +160,17 @@ pack
 
 ### Adjusting the Generator
 
-Terra has a vast amount of options for configuring world generation from the ground up.
-This tutorial will begin at the largest scale, then narrow down into finer aspects of generation.
+Terra has a vast amount of options for configuring world generation from the ground up. We don't expect you to be able
+to pick up *every little aspect* as there is a lot to take in, but you will have to put in some work grasping a handful
+of important concepts, if you're looking to develop a pack. These topics include:
 
-### Reloading edits
+- [Noise](./Noise)
+- [Objects](./Objects)
+- [Weighted Pools](./Weighted-Pools)
+- [Biome Pipeline](./Biome-Pipeline)
+- [TerraScript](./TerraScript)
+
+#### Reloading edits
 
 When adjusting your configuration, you might think that you will need to restart your whole server for any changes to
 take effect. This is not the case with Terra and you can simply reload your configurations live while the server is
@@ -159,25 +180,3 @@ running. If your server is in debug mode (which is covered in [Creating a Pack](
 ###### NOTE
 
 > You will still need to generate new chunks after reloading to preview any changes!
-
-### Managing individual Biomes
-
-Biomes have several components, See [[Biome-Configuration]] for details. Some introduction of components here:
-
-#### Surface formation
-
-Minecraft worlds are dimensioned by X, Y and Z coordinates. Y is the height, the other two are North-South (X) and
-East-West (Z). Terra uses a so-called [noise function](./My-First-Noise-Equation) that calculates how the world looks
-like.
-
-#### Water level
-
-Biomes by default have a water level at height 62 and will fill the empty area below that height with water (except
-caves of course). If you do not want to have any water level in your biome, add
-
-```none
-    ocean:
-      level: -1
-```
-
-to the biome config.

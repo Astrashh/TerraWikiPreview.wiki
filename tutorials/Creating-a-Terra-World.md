@@ -5,6 +5,15 @@
 > This guide is intended for the **Bukkit** version of Terra. Guides will be written for other platforms once they
 > mature.
 
+###### CONTENTS
+
+- [How Bukkit handles Terra worlds](#how-bukkit-handles-terra-worlds)
+  - [The Generator ID Format](#the-generator-id-format)
+- [Setting up a Terra World](#setting-up-a-terra-world)
+  - [Setting a Generator Through directly through Bukkit](#setting-a-generator-through-directly-through-bukkit)
+  - [Setting a Generator Through a World Manager](#setting-a-generator-through-a-world-manager)
+    - [Multiverse Core](#multiverse-core)
+
 ## How Bukkit handles Terra worlds
 
 Within the Bukkit version of Terra, the management of what worlds will use Terra generation is handed off to the
@@ -37,7 +46,9 @@ using Terra** then we suggest using the default, which uses the ID `DEFAULT`.
 
 ### Setting a Generator Through directly through Bukkit
 
-If you are not using a world manager, then you will have to manually set up the generator for a world through the `bukkit.yml` configuration file. This can be found within your server root (the folder that all your server files are contained in). Something to note is that *without a world manager, you cannot create new worlds!*. The process goes as follows:
+If you are not using a world manager, then you will have to manually set up the generator for a world through the
+`bukkit.yml` configuration file. This can be found within your server root (the folder that all your server files are
+contained in). Something to note is that *without a world manager, you cannot create new worlds!*. The process goes as follows:
 
 1. Stop your server if it is already running.
 
@@ -54,7 +65,8 @@ If you are not using a world manager, then you will have to manually set up the 
 
 4. Start your server back up.
 
-If you have already done this process before and wish to set up another world with a generator, you can simply add it to the `worlds` key like so:
+If you have already done this process before and wish to set up another world with a generator, you can simply add it to
+the `worlds` key like so:
 
 >```diff
 > worlds:
@@ -77,19 +89,27 @@ If you have already done this process before and wish to set up another world wi
 ### Setting a Generator Through a World Manager
 
 Most world managers will have their own methods of setting / changing the generator for a world, however some may not
-support the use of custom generators. Please refer to either the documentation or support for your preferred manager
-before consulting the Terra discord!
+support the use of custom generators. Please refer to either the documentation or support for your preferred manager if
+you're not sure whether custom generators are supported, or how to set up a world with said manager, before consulting
+the Terra discord.
 
-Since there are many different plugins with their own process we won't be covering all of them. We recommend 
+Since there are many different plugins with their own process we won't be covering all of them, however we do recommend
+using [Multiverse Core](https://github.com/Multiverse/Multiverse-Core/wiki) if you are unsure which manager to use.
+
+###### BACKUP PLAN
+
+> Sometimes world managers will fail to correctly set the generator for a world when loading things up, which can lead
+> to potentially damaging issues with your worlds such as broken chunk borders. Because of this we recommend additionally
+> configuring a world [directly through Bukkit](#setting-a-generator-through-directly-through-bukkit) once you have set
+> it up through a world manager, to serve as a fail-safe in the event that a world manager fails.
 
 #### Multiverse Core
 
+To create a Terra world using Multiverse Core, add the following argument to the end of the
+[Multiverse Create Command](https://github.com/Multiverse/Multiverse-Core/wiki/Command-Reference#create-command):
+`-g Terra:<PACK ID>`.
 
+Here is an example command which will create a world with the name `example_world`, the `NORMAL` world environment, and
+a Terra generator using the pack with ID `EXAMPLE`:
 
-
-
-
-
-> If you're using Terra as a **Fabric mod**
-GUI world creator
-
+`/mv create example_world NORMAL -g Terra:EXAMPLE`
