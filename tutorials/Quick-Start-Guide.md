@@ -1,7 +1,3 @@
-```diff
-! This section is incomplete !
-```
-
 > This guide is intended for the **Bukkit** version of Terra. Guides will be written for other platforms once they
 > mature.
 
@@ -44,7 +40,7 @@ loaded correctly without issues.
 Here we will be replacing the server's default world with new world configured through the Bukkit config to use Terra as
 the new generator.
 
-We will be deleting the `world` folder, so **ensure that you have made a backup before making any destructive changes**!
+We will be replacing the default `world` folder, so **ensure that you have made a backup before making any destructive changes**!
 
 We do not recommend changing the generator of an *pre-existing world*, as this will produce broken chunk borders between
 old and new terrain.
@@ -74,7 +70,7 @@ outlined here, please refer to [Creating a Terra World](./Creating-a-Terra-World
         generator: Terra:DEFAULT # Specifying the generator Bukkit should use for 'world'
     ```
 
-4. Delete the pre-existing `world`  folder in your server directory.
+4. Either delete the pre-existing `world` folder in your server directory, or re-name it to something else (for example `world_backup`).
 
 5. Boot your server back up.
 

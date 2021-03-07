@@ -1,7 +1,3 @@
-```diff
-! This section is incomplete !
-```
-
 ### Preface
 
 This guide will outline the process of creating a new Terra configuration pack.
@@ -40,6 +36,8 @@ out the [Quick Start Guide](./Quick-Start-Guide) before continuing.
 
     2. Extract the contents of the `default.zip` directory into a new folder.
 
+        ###### TEMPLATE PACK
+
         > Alternatively you can use the template configuration pack provided by Astrash, which provides minimal
         configurations and annotated explanations. The GitHub repository can be found
         [here](https://github.com/Astrashh/TerraTemplatePack).
@@ -53,7 +51,7 @@ out the [Quick Start Guide](./Quick-Start-Guide) before continuing.
     > We highly recommend using a text editor like VSCode that provides support for YAML syntax highlighting and file
     > browsing support, as it will make things much more streamlined and easy for you, the config editor!
 
-5. Set up a new ID for your new pack
+5. Set up an ID for your new pack:
 
     1. In your text editor, open up `pack.yml`, found in the root directory of the new config pack.
 

@@ -148,7 +148,6 @@ pack
 
 Terra has a vast amount of options for configuring world generation from the ground up.
 This tutorial will begin at the largest scale, then narrow down into finer aspects of generation.
-Before diving into config development.
 
 ### Reloading edits
 
@@ -157,7 +156,9 @@ take effect. This is not the case with Terra and you can simply reload your conf
 running. If your server is in debug mode (which is covered in [Creating a Pack](./Creating-a-Pack)), simply run
 `/te reload` to reload all configurations.
 
-> Note: You will still need to generate new chunks after reloading to preview any changes!
+###### NOTE
+
+> You will still need to generate new chunks after reloading to preview any changes!
 
 ### Managing individual Biomes
 
