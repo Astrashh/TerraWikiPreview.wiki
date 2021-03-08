@@ -16,7 +16,8 @@ your config pack, and place it in the
 directory `plugins/Terra/packs/`, this is where all Terra config packs will be located, including the `DEFAULT` pack
 which is automatically installed with Terra.
 
-> NOTE - A pack can be either contained inside a folder, or within a .zip / .terra archive.
+###### NOTE
+>A pack can be either contained inside a folder, or within a .zip / .terra archive.
 
 Once your pack is installed, you should verify that it has loaded correctly:
 
