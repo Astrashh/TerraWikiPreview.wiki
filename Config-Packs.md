@@ -17,7 +17,8 @@ directory `plugins/Terra/packs/`, this is where all Terra config packs will be l
 which is automatically installed with Terra.
 
 ###### NOTE
->A pack can be either contained inside a folder, or within a .zip / .terra archive.
+
+>A pack can be contained inside either a folder, or a .zip / .terra archive.
 
 Once your pack is installed, you should verify that it has loaded correctly:
 
