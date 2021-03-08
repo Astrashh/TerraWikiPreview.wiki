@@ -1,22 +1,22 @@
 #### What exactly is a config pack?
 
-Config packs are a group of configuration files define a Terra world generator. These configuration files are [YAML](https://en.wikipedia.org/wiki/YAML)
+Config packs are a group of configuration files that define a Terra world generator. These configuration files are [YAML](https://en.wikipedia.org/wiki/YAML)
 based, and define all the necessary components to create a
 complete world generator with Terra. Users may install multiple config packs simultaneously, allowing the use of
 multiple Terra-based generators on the same server, with any number of worlds configured to use any of those generators.
 
 #### Where can I find config packs?
 
-You can find a list of community made Terra configuration packs on our [Community Packs](./Community-Packs) page.
+You can find a list of community made Terra configuration packs on the [Community Packs](./Community-Packs) page.
 
 #### How do I install a pack?
 
-Config packs can be installed similarly to resource packs, which is a fairly straight forward process. First, download
+Config packs are installed similarly to resource packs, which is a fairly straight forward process. First, download
 your config pack, and place it in the
 directory `plugins/Terra/packs/`, this is where all Terra config packs will be located, including the `DEFAULT` pack
 which is automatically installed with Terra.
 
-> NOTE - A pack can be either contained inside a simple folder, or within an archive such as a .zip file.
+> NOTE - A pack can be either contained inside a folder, or within a .zip / .terra archive.
 
 Once your pack is installed, you should verify that it has loaded correctly:
 
