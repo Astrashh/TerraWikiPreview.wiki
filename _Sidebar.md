@@ -1,10 +1,12 @@
 ##### ABOUT
 
 [Home](./)  
+[Community Packs](./Community-Packs)
 
 ###### GUIDES
 
 [Quick Start Guide](./Quick-Start-Guide)  
+[Creating a Terra World](./Creating-a-Terra-World)  
 [Config Packs](./Config-Packs)  
 [Creating a Pack](./Creating-a-Pack)  
 [Configuring Your Pack](./Configuring-Your-Pack)  
