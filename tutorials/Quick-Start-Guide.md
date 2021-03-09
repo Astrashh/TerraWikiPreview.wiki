@@ -49,9 +49,7 @@ loaded correctly without issues.
 ### Setting up a World
 
 Here we will be replacing the server's default world with new world configured through the Bukkit config to use Terra as
-the new generator.
-
-We will be replacing the default `world` folder, so **ensure that you have made a backup before making any destructive
+the new generator. Because we are working with changes to worlds **ensure that you have made the necessary backups before making any destructive
 changes**!
 
 We do not recommend changing the generator of an *existing world*, as this will produce broken chunk borders between
