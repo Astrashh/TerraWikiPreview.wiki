@@ -1,6 +1,12 @@
 - [Full Packs](#full-packs)
+    - [Default Config](#default-config)
+    - [Default Nether](#default-nether)
+    - [BetterEnd](#betterend)
 - [Partial Packs](#partial-packs)
+    - [Valantis Terra Config](#valantis-terra-config)
 - [Development Packs](#development-packs)
+    - [Template Pack](#template-pack)
+    - [Image Example Pack](#image-example-pack)
 
 # Full Packs
 
@@ -8,46 +14,46 @@
 
 ---
 
-* ### Default Config
+### Default Config
 
-    The default configuration that comes packaged with Terra.
+The default configuration that comes packaged with Terra.
 
-     `Author` - **dfsek**
+`Author` - **dfsek**
 
-    `Download` - https://github.com/PolyhedralDev/TerraDefaultConfig/releases/download/latest/default.zip
+`Download` - https://github.com/PolyhedralDev/TerraDefaultConfig/releases/download/latest/default.zip
 
-    `Source` - https://github.com/PolyhedralDev/TerraDefaultConfig/tree/master/default
-
----
-
-* ### Default Nether
-
-    The default nether configuration that comes packaged with Terra.
-
-    ```diff
-    ! THIS PACK IS EARLY IN DEVELOPMENT AND SHOULD NOT BE USED IN PRODUCTION !
-    ```
-
-    `Author` - **dfsek**
-
-    `Download` - https://github.com/PolyhedralDev/TerraDefaultConfig/releases/download/latest/nether.zip
-
-    `Source` - https://github.com/PolyhedralDev/TerraDefaultConfig/tree/master/nether
+`Source` - https://github.com/PolyhedralDev/TerraDefaultConfig/tree/master/default
 
 ---
 
-* ### BetterEnd
+### Default Nether
 
-    An End based Terra pack intended to replace the Spigot plugin
+The default nether configuration that comes packaged with Terra.
+
+```diff
+! THIS PACK IS EARLY IN DEVELOPMENT AND SHOULD NOT BE USED IN PRODUCTION !
+```
+
+`Author` - **dfsek**
+
+`Download` - https://github.com/PolyhedralDev/TerraDefaultConfig/releases/download/latest/nether.zip
+
+`Source` - https://github.com/PolyhedralDev/TerraDefaultConfig/tree/master/nether
+
+---
+
+### BetterEnd
+
+An End based Terra pack intended to replace the Spigot plugin
 [BetterEnd](https://www.spigotmc.org/resources/betterend-rethink-the-end-dimension.79389/).
 
-    ```diff
-    ! THIS PACK IS EARLY IN DEVELOPMENT AND SHOULD NOT BE USED IN PRODUCTION !
-    ```
+```diff
+! THIS PACK IS EARLY IN DEVELOPMENT AND SHOULD NOT BE USED IN PRODUCTION !
+```
 
-    `Author` - **dfsek**
+`Author` - **dfsek**
 
-    `Source` - https://github.com/PolyhedralDev/TerraDefaultConfig/tree/master/betterend
+`Source` - https://github.com/PolyhedralDev/TerraDefaultConfig/tree/master/betterend
 
 ---
 
@@ -66,30 +72,30 @@
 
 ---
 
-* ### Valantis Terra Config
+### Valantis Terra Config
 
-    Contains a small selection of tropical themed biomes.
+Contains a small selection of tropical themed biomes.
 
-    > NOTE -  *This pack is not survival friendly.*
+> NOTE -  *This pack is not survival friendly.*
 
-    `Author` - **Valantis**
+`Author` - **Valantis**
 
-    `Tested versions` - **4.0.0**
+`Tested versions` - **4.0.0**
 
-    `Source` - https://github.com/Valant1s/TerraConfig
+`Source` - https://github.com/Valant1s/TerraConfig
 
-    <details>
-    <summary>Screenshots</summary><br>
+<details>
+<summary>Screenshots</summary><br>
 
-    ![Image of mangrove biome](./images/packs/valantisconfig/Mangrove_1.png)
+![Image of mangrove biome](./images/packs/valantisconfig/Mangrove_1.png)
 
-    ![Image of tropical dry broadleaf forest](./images/packs/valantisconfig/Tropical_Dry_Broadleaf_Forest_2.png)
+![Image of tropical dry broadleaf forest](./images/packs/valantisconfig/Tropical_Dry_Broadleaf_Forest_2.png)
 
-    ![Image of tropical moist broadleaf forest](./images/packs/valantisconfig/Tropical_Moist_Broadleaf_Forest_1.png)
+![Image of tropical moist broadleaf forest](./images/packs/valantisconfig/Tropical_Moist_Broadleaf_Forest_1.png)
 
-    ![Image of tropical rocky islands](./images/packs/valantisconfig/Tropical_Rocky_Islands.png)
+![Image of tropical rocky islands](./images/packs/valantisconfig/Tropical_Rocky_Islands.png)
 
-    </details>
+</details>
 
 ---
 
@@ -99,37 +105,37 @@
 
 ---
 
-* ### Template Pack
+### Template Pack
 
-    A simple config pack intended to serve as the basis for pack development, complete with annotations explaining various
-    aspects of Terra configurations.
+A simple config pack intended to serve as the basis for pack development, complete with annotations explaining various
+aspects of Terra configurations.
 
-    `Author` - **Astrash**
+`Author` - **Astrash**
 
-    `Tested versions` - **4.3.0**
+`Tested versions` - **4.3.0**
 
-    `Source` - https://github.com/Astrashh/TerraTemplatePack
+`Source` - https://github.com/Astrashh/TerraTemplatePack
 
 ---
 
-* ### Image Example Pack
+### Image Example Pack
 
-    An example config pack intended to showcase the use of image noise samplers in both biome distribution, and noise
-    equations.
+An example config pack intended to showcase the use of image noise samplers in both biome distribution, and noise
+equations.
 
-    `Author` - **Astrash**
+`Author` - **Astrash**
 
-    `Tested versions` - **5.1.3**
+`Tested versions` - **5.1.3**
 
-    `Source` - https://github.com/Astrashh/ImageExamplePack
+`Source` - https://github.com/Astrashh/ImageExamplePack
 
-    <details>
-    <summary>Screenshots</summary><br>
+<details>
+<summary>Screenshots</summary><br>
 
-    ![Image of biome distribution](./images/packs/imageexamplepack/screenshot1.png)
+![Image of biome distribution](./images/packs/imageexamplepack/screenshot1.png)
 
-    ![Image of height map in-game](./images/packs/imageexamplepack/screenshot2.png)
+![Image of height map in-game](./images/packs/imageexamplepack/screenshot2.png)
 
-    </details>
+</details>
 
 ---
