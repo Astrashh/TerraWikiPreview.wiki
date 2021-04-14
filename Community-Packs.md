@@ -6,6 +6,8 @@
 
 > The following packs are intended as standalone configurations.
 
+---
+
 * ### Default Config
 
     The default configuration that comes packaged with Terra.
@@ -15,6 +17,8 @@
     `Download` - https://github.com/PolyhedralDev/TerraDefaultConfig/releases/download/latest/default.zip
 
     `Source` - https://github.com/PolyhedralDev/TerraDefaultConfig/tree/master/default
+
+---
 
 * ### Default Nether
 
@@ -30,6 +34,8 @@
 
     `Source` - https://github.com/PolyhedralDev/TerraDefaultConfig/tree/master/nether
 
+---
+
 * ### BetterEnd
 
     An End based Terra pack intended to replace the Spigot plugin
@@ -43,6 +49,8 @@
 
     `Source` - https://github.com/PolyhedralDev/TerraDefaultConfig/tree/master/betterend
 
+---
+
 # Partial Packs
 
 > The following packs are intended to provide a small handful of content such as a few biomes, collections of structures,
@@ -55,6 +63,8 @@
 > 
 > These packs may not contain enough content to warrant standalone use, and may require some knowledge of Terra
 > configurations for applications like merging into other packs.
+
+---
 
 * ### Valantis Terra Config
 
@@ -81,9 +91,13 @@
 
     </details>
 
+---
+
 # Development Packs
 
 > The following packs are intended for assisting in pack development, and are not for use in production environments.
+
+---
 
 * ### Template Pack
 
@@ -95,6 +109,8 @@
     `Tested versions` - **4.3.0**
 
     `Source` - https://github.com/Astrashh/TerraTemplatePack
+
+---
 
 * ### Image Example Pack
 
@@ -115,3 +131,5 @@
     ![Image of height map in-game](./images/packs/imageexamplepack/screenshot2.png)
 
     </details>
+
+---
