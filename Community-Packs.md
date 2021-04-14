@@ -4,7 +4,7 @@
 
 # Full Packs
 
-The following packs are intended as standalone configurations.
+> The following packs are intended as standalone configurations.
 
 * ### Default Config
 
@@ -45,16 +45,16 @@ The following packs are intended as standalone configurations.
 
 # Partial Packs
 
-The following packs are intended to provide a small handful of content such as a few biomes, collections of structures,
-and or other miscellaneous configs.
-
-Potential applications of partial packs may include:
-* Merging content such as biomes and structures into other packs.
-* Using the pack generation as a canvas for building.
-* Generating themed event worlds.
-
-These packs may not contain enough content to warrant standalone use, and may require some knowledge of Terra
-configurations for applications like merging into other packs.
+> The following packs are intended to provide a small handful of content such as a few biomes, collections of structures,
+> and or other miscellaneous configs.
+> 
+> Potential applications of partial packs may include:
+> * Merging content such as biomes and structures into other packs.
+> * Using the pack generation as a canvas for building.
+> * Generating themed event worlds.
+> 
+> These packs may not contain enough content to warrant standalone use, and may require some knowledge of Terra
+> configurations for applications like merging into other packs.
 
 * ### Valantis Terra Config
 
@@ -83,7 +83,7 @@ configurations for applications like merging into other packs.
 
 # Development Packs
 
-The following packs are intended for assisting in pack development, and are not for use in production environments.
+> The following packs are intended for assisting in pack development, and are not for use in production environments.
 
 * ### Template Pack
 
