@@ -194,13 +194,13 @@ The first thing we will want to do is feed our *world coordinates & seed* into o
 
 ###### RESULTS
 
-<img src="images/noise/grass_64x64_50%threshold.png" alt="64 x 64 distribution of grass placement" width="30%">
+<img src="images/noise/grass_64x64_50pcthreshold.png" alt="64 x 64 distribution of grass placement" width="30%">
 
 As you can see, we now have a method of randomly determining where grass goes for any given X-Z coordinate in any world. We can even reduce / increase how much grass we get by modifying our threshold value:
 
 `Threshold = -0.25`
 
-<img src="images/noise/grass_64x64_25%threshold.png" alt="64 x 64 distribution of grass placement, with a lower threshold" width="30%">
+<img src="images/noise/grass_64x64_25pcthreshold.png" alt="64 x 64 distribution of grass placement, with a lower threshold" width="30%">
 
 #### Gradient Noise
 
