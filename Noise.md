@@ -186,7 +186,7 @@ The first thing we will want to do is feed our *world coordinates & seed* into o
 ┌──────────────────┐   ┌─────────────┐   ┌───────────────────┐   ┌─────────────────────────┐
 │ Input parameters │ → > White Noise > → │ Randomized output │ → >   Threshold Function    │
 ├──────────────────┤   │   Function  │   ├───────────────────┤   ├─────────────────────────┤
-│ - World Seed     │   └─────────────┘   │   A value from    │   │   If below threshold,   │
+│ - World Seed     │   └─────────────┘   │   A value from    │   │ If below the threshold, │
 | - X Coordinate   │                     │     -1 to 1       │   │ place grass. (Displayed │
 | - Z Coordinate   │                     └───────────────────┘   │   as a green pixel)     │
 └──────────────────┘                                             └─────────────────────────┘
