@@ -307,13 +307,13 @@ In some situations, [coherent noise](#coherent-noise) on its own may be far too 
 
 `1 Octave | 2 Octaves | 3 Octaves | 4 Octaves`
 
-<img src="images/noise/fractal/opensimplex2_1_octave.png" width="25%">
+<img src="images/noise/fractal/opensimplex2_1_octave.png" width="20%">
 
-<img src="images/noise/fractal/opensimplex2_2_octaves.png" width="25%">
+<img src="images/noise/fractal/opensimplex2_2_octaves.png" width="20%">
 
-<img src="images/noise/fractal/opensimplex2_3_octaves.png" width="25%">
+<img src="images/noise/fractal/opensimplex2_3_octaves.png" width="20%">
 
-<img src="images/noise/fractal/opensimplex2_4_octaves.png" width="25%">
+<img src="images/noise/fractal/opensimplex2_4_octaves.png" width="20%">
 
 ##### Simplex Noise
 
