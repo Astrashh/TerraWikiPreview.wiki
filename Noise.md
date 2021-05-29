@@ -252,11 +252,11 @@ Let's preview some comparisons of the same noise function with varying frequenci
 
  `2x Frequency | 1x Frequency | 0.5x frequency`
 
-<img src="images/noise/opensimplex2_64x64_freq_double.png" alt="64 x 64 lattice of simplex noise" width="25%">
+<img src="images/noise/opensimplex2_64x64_freq_double.png" width="25%">
 
-<img src="images/noise/opensimplex2_64x64.png" alt="64 x 64 lattice of simplex noise" width="25%">
+<img src="images/noise/opensimplex2_64x64.png" width="25%">
 
-<img src="images/noise/opensimplex2_64x64_freq_half.png" alt="64 x 64 lattice of simplex noise" width="25%">
+<img src="images/noise/opensimplex2_64x64_freq_half.png" width="25%">
 
 As a general rule of thumb:
 
@@ -305,22 +305,15 @@ Higher frequencies effectively produce *faster changes* when incrementing input 
 
 In some situations, [coherent noise](#coherent-noise) on its own may be far too smooth and uniform to produce '*realistic*' results. Looking at the images above, you may notice that they are quite *blobby*, which may not be desired for applications where more detail is required. This is where **Fractal Noise** comes in. The basic premise of Fractal Noise that we can produce more detail by stacking multiple of the same noise function on top of each other, where each successive function called an **octave** is 'weaker' and has a smaller [frequency](#frequency).
 
-###### 1 OCTAVE
+`1 Octave | 2 Octaves | 3 Octaves | 4 Octaves`
 
-<img src="images/noise/fractal/opensimplex2_1_octave.png" width="50%">
+<img src="images/noise/fractal/opensimplex2_1_octave.png" width="25%">
 
-###### 2 OCTAVES
+<img src="images/noise/fractal/opensimplex2_2_octaves.png" width="25%">
 
-<img src="images/noise/fractal/opensimplex2_2_octaves.png" width="50%">
+<img src="images/noise/fractal/opensimplex2_3_octaves.png" width="25%">
 
-###### 3 OCTAVES
-
-<img src="images/noise/fractal/opensimplex2_3_octaves.png" width="50%">
-
-###### 4 OCTAVES
-
-<img src="images/noise/fractal/opensimplex2_4_octaves.png" width="50%">
-
+<img src="images/noise/fractal/opensimplex2_4_octaves.png" width="25%">
 
 ##### Simplex Noise
 
