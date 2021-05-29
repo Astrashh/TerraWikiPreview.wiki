@@ -18,7 +18,7 @@ This page will explain some general technical concepts related to noise that are
     - [Simplex Noise](#simplex-noise)
     - [Simplex Fractal Noise](#simplex-fractal-noise)
 
-<img src="images/noise/noise_preview.png" alt="64 x 64 lattice of simplex noise" width="100%">
+<img src="images/noise/noise_preview.png" width="100%">
 
 ### What is noise?
 
