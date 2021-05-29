@@ -14,9 +14,11 @@ This page will explain some general technical concepts related to noise that are
   - [Segmenting Noise](#segmenting-noise)
   - [Applying Noise to World Generation](#applying-noise-to-world-generation)
   - [Coherent Noise](#coherent-noise)
+- [Manipulating Noise](#manipulating-noise)
   - [Frequency](#frequency)
+  - [Amplitude](#amplitude)
   - [Fractal Noise](#fractal-noise)
-    - [Simplex Noise](#simplex-noise)
+  - [Domain Warping](#domain-warping)
 
 <img src="images/noise/noise_preview.png" width="100%">
 
@@ -242,11 +244,16 @@ To get a better idea of the difference, here is a visualization of two different
 
 <img src="images/noise/opensimplex2_64x64.png" alt="64 x 64 lattice of simplex noise" width="25%">
 
-As you can see, the Coherent Noise example has a discernible structure where output values are smooth, compared to the random noise example where there's no apparent structure. The noise function used for the coherent noise is known as **Simplex Noise**, and is one of many flavours of noise provided in Terra.
+As you can see, the Coherent Noise example has a discernible structure where output values are smooth, compared to the random noise example where there's no apparent structure. The noise function used for the coherent noise is known as **Simplex noise**, and is one of many flavours of noise provided in Terra.
+
+
+### Manipulating Noise
+
+Now that we have covered some essential topics regarding noise, let's talk about remixing it!
 
 #### Frequency
 
-Now that we've covered the idea of Coherent Noise, let's talk about *scale*. You might be wondering how we control just how large or how small these details produced by coherent noise functions are. This is where the concept of **frequency** comes in. Frequency is a number that modifies the scale of noise, where higher frequency produces more 'zoomed out' noise, while lower frequency results in more 'zoomed in' noise.
+You might be wondering how we control just how large or how small details produced by noise functions are. This is where the concept of **frequency** comes in. Frequency is a number that modifies the scale of noise, where higher frequency produces more 'zoomed out' noise, while lower frequency results in more 'zoomed in' noise.
 
 Let's preview some comparisons of the same noise function with varying frequencies:
 
@@ -262,17 +269,17 @@ As a general rule of thumb:
 
 ###### HIGHER FREQUENCY
 
-* Zooms *out*
-* Produces *smaller* & *closer* details
+* Zooms *out*.
+* Produces *smaller* & *closer* details.
+* Increases the density of 'points' per unit of space.
 
 ###### LOWER FREQUENCY
 
-* Zooms *in*
-* Produces *larger* & *more spread out* details
+* Zooms *in*.
+* Produces *larger* & *more spread out* details.
+* Decreases the density of 'points' per unit of space.
 
-<details>
-
-<summary><b>Under The Hood</b> | How frequency works</summary><br>
+**Under The Hood** - How frequency works
 
 The driving math behind frequencies is very simple: *multiply the input coordinates of a noise function by the frequency*. Here is a model of the process:
 
@@ -287,13 +294,13 @@ The driving math behind frequencies is very simple: *multiply the input coordina
 └──────────────────┘
 ```
 
-For example, if we have a frequency of `2`, and want to sample the coordinates `(X = 3, Z = 2)`, first the coordinates will be multiplied by the frequency `2`, giving us the coordinates `(X' = 6, Z' = 4)`. This new set of coordinates will then be input into the noise function which will then give us the final output value.
+For example, if we have a frequency of `2`, and want to sample the coordinates `(X = 3, Z = 2)`, first the coordinates will be multiplied by the frequency `2`, giving us the scaled coordinates `(X' = 6, Z' = 4)`. This new set of coordinates will then be input into the noise function which will then give us the final output value.
 
 > Based on this logic, we can deduct that the input:
 >
 > `(X = 3, Z = 2, Frequency = 2)`
 >
-> Will give the exact same output as:
+> Will give the exact same output when inputting:
 >
 > `(X = 6, Z = 4, Frequency = 1)`
 
@@ -301,9 +308,15 @@ Higher frequencies effectively produce *faster changes* when incrementing input 
 
 </details>
 
+#### Amplitude
+
+Before covering the more 'tweakable' aspects of noise, it will be valuable to define the term *amplitude* in relation to noise. Amplitude simply refers to how large the output of a noise function can be. As explained earlier on, conventionally noise functions output values between `-1` and `1`, but this isn't always the case, as the amplitude of noise functions will usually get modified during the process of many calculations (either made internally by Terra, or externally via configuration).
+
+A good way of visualizing both frequency and amplitude is to represent noise as a wave. 
+
 #### Fractal Noise
 
-In some situations, [coherent noise](#coherent-noise) on its own may be far too smooth and uniform to produce '*realistic*' results. Looking at the images above, you may notice that they are quite *blobby*, which may not be desired for applications where more detail is required. This is where **Fractal Noise** comes in. The basic premise of Fractal Noise that we can produce more detail by stacking multiple of the same noise function on top of each other, where each successive function called an **octave** is 'weaker' and has a smaller [frequency](#frequency).
+In some situations, [coherent noise](#coherent-noise) on its own may be far too smooth and uniform to produce '*realistic*' results. Looking at the images above, you may notice that they are quite *blobby*, which may not be desired for applications where more detail is required. This is where **fractal noise** comes in. The basic premise of Fractal Noise that we can produce more detail by stacking multiple of the same noise function on top of each other, where each successive function called an **octave** is 'weaker'/'stronger' and has a smaller [frequency](#frequency). The main procedure used in Terra for producing fractal noise is based on fractal Brownian motion 
 
 `1 Octave | 2 Octaves | 3 Octaves | 4 Octaves`
 
@@ -315,7 +328,6 @@ In some situations, [coherent noise](#coherent-noise) on its own may be far too 
 
 <img src="images/noise/fractal/opensimplex2_4_octaves.png" width="20%">
 
-##### Simplex Noise
+#### Domain Warping
 
-Simplex is a gradient noise function created by Ken Perlin to address the limitations in his older noise function,
-Perlin noise. Simplex is more performant than Perlin noise, especially in higher dimensions, and has fewer artifacts.
+Similar to fractal noise, domain warping involves manipulating the input values *aka the **domain*** before they're passed to the noise function. More specifically, the domain of a noise function will be *warped* by the output of a secondary warping function.
