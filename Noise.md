@@ -15,8 +15,8 @@ This page will explain some general technical concepts related to noise that are
   - [Applying Noise to World Generation](#applying-noise-to-world-generation)
   - [Coherent Noise](#coherent-noise)
   - [Frequency](#frequency)
+  - [Fractal Noise](#fractal-noise)
     - [Simplex Noise](#simplex-noise)
-    - [Simplex Fractal Noise](#simplex-fractal-noise)
 
 <img src="images/noise/noise_preview.png" width="100%">
 
@@ -272,7 +272,7 @@ As a general rule of thumb:
 
 <details>
 
-<summary><h5>Under The Hood</h5></summary><br>
+<summary><b>Under The Hood</b> | How frequency works</summary><br>
 
 The driving math behind frequencies is very simple: *multiply the input coordinates of a noise function by the frequency*. Here is a model of the process:
 
@@ -299,39 +299,30 @@ For example, if we have a frequency of `2`, and want to sample the coordinates `
 
 Higher frequencies effectively produce *faster changes* when incrementing input coordinates, which is why higher frequencies make details closer and therefore smaller.
 
-</summary>
+</details>
+
+#### Fractal Noise
+
+In some situations, [coherent noise](#coherent-noise) on its own may be far too smooth and uniform to produce '*realistic*' results. Looking at the images above, you may notice that they are quite *blobby*, which may not be desired for applications where more detail is required. This is where **Fractal Noise** comes in. The basic premise of Fractal Noise that we can produce more detail by stacking multiple of the same noise function on top of each other, where each successive function called an **octave** is 'weaker' and has a smaller [frequency](#frequency).
+
+###### 1 OCTAVE
+
+<img src="images/noise/fractal/opensimplex2_1_octave.png" width="50%">
+
+###### 2 OCTAVES
+
+<img src="images/noise/fractal/opensimplex2_2_octaves.png" width="50%">
+
+###### 3 OCTAVES
+
+<img src="images/noise/fractal/opensimplex2_3_octaves.png" width="50%">
+
+###### 4 OCTAVES
+
+<img src="images/noise/fractal/opensimplex2_4_octaves.png" width="50%">
+
 
 ##### Simplex Noise
 
-
 Simplex is a gradient noise function created by Ken Perlin to address the limitations in his older noise function,
 Perlin noise. Simplex is more performant than Perlin noise, especially in higher dimensions, and has fewer artifacts.
-
-<img src="https://i.imgur.com/VyJmIfL.png" alt="Simplex Noise" width="200"/>
-
-Each point on the image has a grayscale value equal to the value of the noise function at the image coordinates.
-As you can see, the values are pseudorandom, yet gradients exist between them.
-
-##### Simplex Fractal Noise
-In some applications, Simplex noise is too smooth to produce "realistic" results. Looking at the images above, you may
-notice that they are quite "blobby." In some cases, more randomness is desirable. This is where Simplex Fractal noise
-is useful. Simplex Fractal noise stacks a number of Simplex noise functions at different frequencies on top of each
-other, to produce a noisier result.
-
-* 1 Octave:   
-<img src="https://i.imgur.com/VyJmIfL.png" alt="Simplex Noise" width="200"/>   
-
-* 2 Octaves:   
-<img src="https://i.imgur.com/3rL2vs9.png" alt="Simplex Noise" width="200"/>   
-
-* 3 Octaves:   
-<img src="https://i.imgur.com/3rL2vs9.png" alt="Simplex Noise" width="200"/>   
-
-* 4 Octaves:   
-<img src="https://i.imgur.com/JDkFc8l.png" alt="Simplex Noise" width="200"/>   
-
-
-
-Remember that the number of octaves is the number of noise functions stacked on top of each other, and each additional
-function has a lower frequency, and is weighted lower.   
-Terra uses Simplex Fractal noise for erosion and terrain generation.
