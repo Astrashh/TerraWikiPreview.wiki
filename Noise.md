@@ -16,11 +16,11 @@ This page will explain some general technical concepts related to noise that are
   - [Coherent Noise](#coherent-noise)
 - [Manipulating Noise](#manipulating-noise)
   - [Frequency](#frequency)
-  - [Amplitude](#amplitude)
   - [Fractal Noise](#fractal-noise)
   - [Domain Warping](#domain-warping)
+  - [Range & Amplitude](#range--amplitude)
 
-<img src="images/noise/noise_preview.png" width="100%">
+<img src="images/noise/splashes/noise_preview.png" width="100%">
 
 ### What is noise?
 
@@ -228,28 +228,29 @@ Combining this with our rules we established earlier, we now have a method of ch
 
 #### Coherent Noise
 
-Thus far, we have only covered noise that outputs seemingly random tv-static-like values, which is fine for simple applications like the grass example above. But how can we get noise capable of producing smooth rolling hills, vast mountains, and other structured random generation? Let's place the white noise function under the category **'Random Noise'**, and introduce a new category of noise functions called **'Coherent Noise'**.
+Thus far, we have only covered noise that outputs seemingly random tv-static-like values, which is fine for simple applications like the grass example above. But how can we get noise capable of producing smooth rolling hills, vast mountains, and other structured random generation? Let's place the white noise function under the category **'random noise'**, and introduce a new category of noise functions called **'coherent noise'**.
 
 ###### WHAT'S THE DIFFERENCE?
 
-The main difference that separates *Random Noise* from *Coherent Noise* is that while Random Noise functions produce noise with no apparent structure, Coherent Noise produces *'structured'* noise, where adjacent input values produce correlated output values.
+The main difference that separates *random noise* from *coherent noise* is that while random noise functions produce noise with no apparent structure, coherent noise functions produce *'structured'* noise, where adjacent input values produce correlated output values.
 
 To get a better idea of the difference, here is a visualization of two different 2D sampled noise functions that both share the same inputs:
 
 ###### RANDOM
 
-<img src="images/noise/whitenoise64x64.png" alt="64 x 64 lattice of white noise" width="25%">
+<img src="images/noise/whitenoise64x64.png" width="25%">
 
 ###### COHERENT
 
-<img src="images/noise/opensimplex2_64x64.png" alt="64 x 64 lattice of simplex noise" width="25%">
+<img src="images/noise/opensimplex2_64x64.png" width="25%">
 
-As you can see, the Coherent Noise example has a discernible structure where output values are smooth, compared to the random noise example where there's no apparent structure. The noise function used for the coherent noise is known as **Simplex noise**, and is one of many flavours of noise provided in Terra.
-
+As you can see, the coherent noise example has a discernible structure where output values are smooth, compared to the random noise example where there's no apparent structure. The coherent noise function used above is known as **Simplex noise**, and is one of the many flavours of noise provided in Terra.
 
 ### Manipulating Noise
 
-Now that we have covered some essential topics regarding noise, let's talk about remixing it!
+> Now that we have covered some essential topics regarding noise, let's talk about stretching, squishing, tweaking, and remixing it!
+
+<img src="images/noise/splashes/rocky_noise.png">
 
 #### Frequency
 
@@ -259,11 +260,11 @@ Let's preview some comparisons of the same noise function with varying frequenci
 
  `2x Frequency | 1x Frequency | 0.5x frequency`
 
-<img src="images/noise/opensimplex2_64x64_freq_double.png" width="25%">
+<img src="images/noise/opensimplex2_64x64_freq_double.png" width="33%">
 
-<img src="images/noise/opensimplex2_64x64.png" width="25%">
+<img src="images/noise/opensimplex2_64x64.png" width="33%">
 
-<img src="images/noise/opensimplex2_64x64_freq_half.png" width="25%">
+<img src="images/noise/opensimplex2_64x64_freq_half.png" width="33%">
 
 As a general rule of thumb:
 
@@ -306,28 +307,77 @@ For example, if we have a frequency of `2`, and want to sample the coordinates `
 
 Higher frequencies effectively produce *faster changes* when incrementing input coordinates, which is why higher frequencies make details closer and therefore smaller.
 
-</details>
-
-#### Amplitude
-
-Before covering the more 'tweakable' aspects of noise, it will be valuable to define the term *amplitude* in relation to noise. Amplitude simply refers to how large the output of a noise function can be. As explained earlier on, conventionally noise functions output values between `-1` and `1`, but this isn't always the case, as the amplitude of noise functions will usually get modified during the process of many calculations (either made internally by Terra, or externally via configuration).
-
-A good way of visualizing both frequency and amplitude is to represent noise as a wave. 
-
 #### Fractal Noise
 
-In some situations, [coherent noise](#coherent-noise) on its own may be far too smooth and uniform to produce '*realistic*' results. Looking at the images above, you may notice that they are quite *blobby*, which may not be desired for applications where more detail is required. This is where **fractal noise** comes in. The basic premise of Fractal Noise that we can produce more detail by stacking multiple of the same noise function on top of each other, where each successive function called an **octave** is 'weaker'/'stronger' and has a smaller [frequency](#frequency). The main procedure used in Terra for producing fractal noise is based on fractal Brownian motion 
+In some situations, [Coherent Noise](#coherent-noise) on its own may be far too smooth and uniform to produce '*realistic*' results. Looking at the images above, you may notice that they are quite *blobby*, which may not be desired for applications where more detail is required. This is where **fractal noise** comes in.
 
-`1 Octave | 2 Octaves | 3 Octaves | 4 Octaves`
+The basic premise of fractal noise that we can produce more detail by stacking multiple of the same noise function on top of each other, where each successive function (called an **octave**) has a smaller [frequency](#frequency) and is weaker (see: [Range & Amplitude](#range--amplitude)). This process of progressively stacking incrementally smaller noise to produce a [fractal](https://en.wikipedia.org/wiki/Fractal) effect is referred to as [fractal Brownian motion](https://en.wikipedia.org/wiki/Fractional_Brownian_motion) (Commonly abreviated as fBm).
 
-<img src="images/noise/fractal/opensimplex2_1_octave.png" width="20%">
+It might sound quite complicated in writing, so we can demonstrate this concept visually to get a better idea of what's happening:
 
-<img src="images/noise/fractal/opensimplex2_2_octaves.png" width="20%">
+`1 Octave (Regular Noise) | 2 Octaves | 3 Octaves | 4 Octaves`
 
-<img src="images/noise/fractal/opensimplex2_3_octaves.png" width="20%">
+<img src="images/noise/fractal/opensimplex2_1_octave.png" width="24.5%">
 
-<img src="images/noise/fractal/opensimplex2_4_octaves.png" width="20%">
+<img src="images/noise/fractal/opensimplex2_2_octaves.png" width="24.5%">
+
+<img src="images/noise/fractal/opensimplex2_3_octaves.png" width="24.5%">
+
+<img src="images/noise/fractal/opensimplex2_4_octaves.png" width="24.5%">
+
+As you can see, the more octaves we add, the more detailed the noise gets. This is the main application of fractal noise: to produce more detail, especially at lower frequencies where detail is sparse.
 
 #### Domain Warping
 
-Similar to fractal noise, domain warping involves manipulating the input values *aka the **domain*** before they're passed to the noise function. More specifically, the domain of a noise function will be *warped* by the output of a secondary warping function.
+<img src="images/noise/splashes/overwarped.png" width="100%">
+
+Similar to fractal noise, domain warping involves manipulating the input *aka the **domain***, before it's passed to the noise function. More specifically, the domain of a noise function will be warped via translation by the output of a secondary warping function.
+
+To demonstrate domain warping more clearly, let's take a 64 x 64 square of samples in a space. Our function *to be warped* will be a checkerboard pattern, and our *warping function* will be some basic simplex noise.
+
+<img src="images/noise/domainwarp/checkerboard.png" width="25%">
+
+
+<img src="images/noise/domainwarp/simplex_warp.png" width="25%">
+
+When domain warping the checker board function by the simplex we get the following result:
+
+<img src="images/noise/domainwarp/checkerboard_warped.png" width="35%">
+
+As you can see, our once perfectly square boxes have been contorted out of shape by the warp function.
+
+<details>
+
+<summary><b>How It Works</b> - The Math Behind Domain Warping</summary><br>
+
+To get a better idea of what's happening, let's better define the process:
+> 
+> * We will define `noise(coordinate)` as our function to be warped, where `coordinate` represents the input values (such as the familiar `X` and `Z` coordinates).
+> 
+> * To *translate* `noise`, we can simply add some translation to the input: `noise(coordinate + translation)`. Translating simply means moving left / right / up / down / etc.
+> 
+> * We can then define `warp_noise(coordinate)` as our warping function.
+> 
+> * If we make `translation` our `warp_noise` function then now the `coordinate` of `noise` will be translated by `warp_noise` like so:
+> 
+>     `noise(coordinate + warp_noise(coordinate))`
+>
+> * Finally, we can multiply the output of `warp_noise` by a value `amplitude`, which will control how 'strong' the warping will be, to give us the final formula:
+> 
+>     `noise(coordinate + warp_noise(coordinate) * amplitude)`
+
+</details>
+
+#### Range & Amplitude
+
+Before covering the more 'tweakable' aspects of noise, it will be valuable to define the terms [*range*](https://en.wikipedia.org/wiki/Range_of_a_function) and [*amplitude*](https://en.wikipedia.org/wiki/Amplitude) in relation to noise. Range simply refers to the minimum and maximum a noise function can output.
+
+As explained earlier on, conventionally noise functions output values between `-1` and `1`, meaning that the **range** of a typical noise function is `[-1, 1]`. Despite this, it's important to note that this isn't always the case.
+
+Amplitude simply refers to how large the output of a noise function can be.  The amplitude of noise functions may be modified, usually during the process of calculations (either made internally by Terra, or externally via configuration).
+
+###### NOISE AS A WAVE
+
+If you're already familiar with the general concept of a [wave](https://en.wikipedia.org/wiki/Wave), then it can be helpful to think of noise in a similar way. We can represent a 1D (one input) noise function on a graph like so, where the horizontal axis represents the input value, and the vertical axis represents the output value.
+
+<img src="images/noise/wave.png" width="75%">
