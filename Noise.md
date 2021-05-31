@@ -18,6 +18,7 @@ This page will explain some general technical concepts related to noise that are
   - [Noise Configs](#noise-configs)
     - [Noise Tool](#noise-tool)
     - [Frequency](#frequency)
+    - [In Context](#in-context)
     - [Fractal Noise](#fractal-noise)
     - [Domain Warping](#domain-warping)
     - [Chained Functions](#chained-functions)
@@ -190,10 +191,10 @@ You might be wondering: *How does this information translate to generating an en
 
 ###### PLANTING GRASS
 
-Let's say we have a patch of land, and we want to generate some tall grass on it, but how would we determine where the grass goes? The first thing we will want to do is define some basic rules for generating grass, before we get to the part where noise is involved:
+Let's say we have a patch of land, and we want to generate some tall grass on it, how would we determine where the grass goes? The first thing we will want to do is define some basic rules for generating grass, before we get to the part where noise is involved:
 
-- `Grass` may only generate on top of `grass blocks`.
-- `Grass` may only replace `air`.
+- `Grass` may only generate on top of `Brass Blocks`.
+- `Grass` may only replace `Air`.
 
 Simple enough, now we know that grass will only generate where appropriate. With only these rules however, we would end up with grass on top of every single grass block! What if we only wanted it on *some* grass blocks? Well we can use our *white noise* function for that!
 
@@ -253,7 +254,7 @@ Now that we have covered some essential topics regarding noise, let's talk about
 
 ## Noise Configs
 
-So how exactly does this information translate to actually configuring noise in Terra? This is where we will introduce **noise configs**. When configuring [config packs](./Config-Packs) many options will require a noise config, which is written in YAML just like most other areas of pack development. The simplest noise config just requires a `type`, which defines the noise function for use in the context of a noise config definition. Terra handles the input aspect v
+So how exactly does this information translate to actually configuring noise in Terra? This is where we will introduce **noise configs**. When configuring [config packs](./Config-Packs) many options will require a noise config, which is written in YAML just like most other areas of pack development. The simplest noise config just requires a `type`, which defines the noise function for use in the context of a noise config definition.
 
 Here what that would look like:
 
@@ -364,6 +365,35 @@ For example, if we have a frequency of `2`, and want to sample the coordinates `
 Higher frequencies effectively produce *faster changes* when incrementing input coordinates, which is why higher frequencies make details closer and therefore smaller.
 
 </details>
+
+### In Context
+
+To get a better idea of how noise configs get used in packs, Here is what one looks like in the context of a [palette configuration](./Palette-Configuration). The noise config is highlighted in green, and the key it's defined under is highlighted in yellow.
+
+```diff
+id: DIRTY_GRASS
+layers:
+  - # Single layer of grass and dirt blocks
+    layers: 1
+-   materials:
+-     - "minecraft:grass_block": 1
+-     - "minecraft:coarse_dirt": 1
+!   noise:
++     type: OpenSimplex2
++     frequency: 0.05
+  - # Two layers of dirt below the top layer
+    layers: 2
+    materials: "minecraft:dirt"
+  - # Then finally stone
+    layers: 1
+    materials: "minecraft:stone"
+```
+
+The usage of noise here controls the arrangement of the *[weighted pool](./Weighted-Pools)* of materials highlighted in red. To get a better idea of the relationship, here is a screenshot of a biome which uses the above palette configuration:
+
+<img src="images/noise/palette_example.png" width="75%">
+
+This is also another great example of noise [thresholding](#segmenting-noise) in action with weighted pools. You can see our `OpenSimplex2` function has been segmented equally between grass blocks and dirt, giving us a nice random pattern of surface blocks in the biome.
 
 ### Fractal Noise
 
