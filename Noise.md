@@ -20,37 +20,7 @@ This page will explain some general technical concepts related to noise that are
     - [Frequency](#frequency)
     - [Fractal Noise](#fractal-noise)
     - [Domain Warping](#domain-warping)
-    - [Range & Amplitude](#range--amplitude)
-- [Noise Functions](#noise-functions)
-  - [Samplers](#samplers)
-    - [Coherent](#coherent)
-      - [Gradient](#gradient)
-        - [Simplex](#simplex)
-        - [- Gabor](#--gabor)
-      - [Value](#value)
-        - [- Value](#--value)
-        - [- Value Cubic](#--value-cubic)
-      - [Cellular](#cellular)
-        - [- Cellular](#--cellular)
-    - [Random](#random)
-      - [- White Noise](#--white-noise)
-      - [- Gaussian Noise](#--gaussian-noise)
-    - [Other Samplers](#other-samplers)
-      - [- Image](#--image)
-      - [- Constant](#--constant)
-  - [Mutators](#mutators)
-    - [Normalizers](#normalizers)
-      - [- Linear Normalizer](#--linear-normalizer)
-      - [- Clamp Normalizer](#--clamp-normalizer)
-      - [- Normal Redistributor](#--normal-redistributor)
-    - [Fractalizers](#fractalizers)
-      - [- Fractal Brownian Motion](#--fractal-brownian-motion)
-      - [- Ping Pong](#--ping-pong)
-      - [- Ridged](#--ridged)
-    - [- Domain Warp](#--domain-warp)
-    - [- Kernel](#--kernel)
-  - [Other Functions](#other-functions)
-    - [- Expression](#--expression)
+    - [Chained Functions](#chained-functions)
 
 <img src="images/noise/splashes/noise_preview.png" width="100%">
 
@@ -283,7 +253,9 @@ Now that we have covered some essential topics regarding noise, let's talk about
 
 ## Noise Configs
 
-So how exactly does this information translate to actually configuring noise in Terra? This is where we will introduce **noise configs**. When configuring [config packs](./Config-Packs.md) many options will require a noise config, which is written in YAML just like most other areas of pack development. The simplest noise config just requires a `type`, which defines the noise function for use in the context of a noise config definition. Here what that would look like:
+So how exactly does this information translate to actually configuring noise in Terra? This is where we will introduce **noise configs**. When configuring [config packs](./Config-Packs) many options will require a noise config, which is written in YAML just like most other areas of pack development. The simplest noise config just requires a `type`, which defines the noise function for use in the context of a noise config definition. Terra handles the input aspect v
+
+Here what that would look like:
 
 ```yaml
 type: <Noise Type>
@@ -295,32 +267,32 @@ We can bring back our *white noise* function from earlier, which has type `White
 type: WhiteNoise
 ```
 
-In addition to specifying the noise function to use, the `type` key will also determine what other keys become available as either required or optional within a noise config, based on what the specified noise function requires.
+###### NOISE CONFIG PARAMETERS
 
-For example, when specifying the `WhiteNoise` type, we can additionally provide `salt` as a parameter the function will use, as salt is one of the optional keys of the `WhiteNoise` noise function:
+In addition to specifying the noise function to use, the `type` key will also determine what other keys become available as either *required* or *optional* when defining a noise config. Some `type`s will have additional keys that need to be specified to function properly, and others like `WhiteNoise` don't require anything extra.
+
+One example of an *optional* key available when specifying the `WhiteNoise` type is `salt`. The function of salt is covered in [Seeds](#seeds) if you need a refresher. Here is what the above example looks like with the `salt` key added:
 
 ```yaml
 type: WhiteNoise
 salt: 2321
 ```
 
-If you haven't already learnt what *salt* is, feel free to refer back to the [Seeds](#seeds) section for an explanation of salt.
-
-Another thing to note with noise configs is that most optional parameters have a pre-defined default value that is set when not specified. In the case of salt, by default it is set to `0`, meaning when the `salt` key is not included in a noise config, it will default to `0`.
+Another thing to note is that most optional parameters have a pre-defined default value that is set when not specified. In the case of salt, by default it is set to `0`, meaning when the `salt` key is not included in a noise config, it will default to `0`.
 
 ### Noise Tool
 
-Now that we know how to write a simple noise config, we can use a handy program aptly named the **Noise Tool** to preview what our noise config looks like:
+Now that we know how to write a simple noise config, we can use a handy program aptly named the **Noise Tool** to preview what our config looks like.
 
 <img src="images/noise/noise_tool.png">
 
-The Noise Tool was specially designed for creating, previewing, and modifying noise configs, and is also what was used to generate every image of noise used on this page. You can find the Noise Tool on GitHub - [`Source`](https://github.com/PolyhedralDev/NoiseTool) [`Downloads`](https://github.com/PolyhedralDev/NoiseTool/releases)
+The Noise Tool was specially designed for creating, previewing, and modifying noise configs, and is also what was used to generate every image of noise used on this page. You can find the Noise Tool on GitHub - [`Source`](https://github.com/PolyhedralDev/NoiseTool) [`Download`](https://github.com/PolyhedralDev/NoiseTool/releases)
 
 ###### TIP
 
 > We suggest that you follow along the rest of this section with the Noise Tool, so you can try out parameters get the hang of writing your own noise configs. Playing around and experimenting on your own is a great way of learning what each parameter does, and will give you an intuition on how you can fine tune them to your advantage.
 
-For a complete list of `type`s and their parameters available in Terra, please refer to the [Noise Configuration](./Noise-Options.md) page.
+For a complete list of noise function `type`s and their parameters available in Terra, please refer to the [Noise Configuration](./Noise-Options.md) documentation.
 
 
 ### Frequency
@@ -413,6 +385,39 @@ It might sound quite complicated in writing, so we can demonstrate this concept 
 
 As you can see, the more octaves we add, the more detailed the noise gets. This is the main application of fractal noise - to produce more detail, especially at lower frequencies where detail is sparse.
 
+###### IN A NOISE CONFIG
+
+When fractalizing noise configs, we define the fractalizer as *its own noise config*, which takes *another noise config* as an input. The syntax for this is as followed:
+
+```yaml
+type: <Fractalizer Type>
+function:
+  type: ... # Noise config to be fractalized
+```
+
+As you can see, we have the main noise config for our fractalizer, and a second noise config *nested* inside under the `function` key. The `function` key is the only **required** parameter for all fractalizers.
+
+Based on this template, we can create a real noise config. Let's use the `fBm` fractalizer, with an input function with `type` `OpenSimplex2`:
+
+```yaml
+type: fBm
+function:
+  type: OpenSimplex2
+```
+
+Pretty simple, all we've done is passed some *simplex noise* into the *fBm* function. Fractalizers have a couple additional parameters, including `octaves`, `lacunarity`, and `gain`. Here is another example config with those parameters already defined:
+
+```yaml
+type: fBm
+function:
+  type: OpenSimplex2
+octaves: 3
+lacunarity: 2
+gain: 0.75
+```
+
+Feel free to preview this config in the [Noise Tool](#noise-tool), and have an experiment with each parameter to see what they do. To see all available fractalizers and their parameters, please refer to the [Noise Configuration](./Noise-Options) documentation.
+
 ### Domain Warping
 
 <img src="images/noise/splashes/overwarped.png" width="100%">
@@ -431,6 +436,30 @@ When domain warping the checker board function by the simplex we get the followi
 <img src="images/noise/domainwarp/checkerboard_warped.png" width="35%">
 
 As you can see, our once perfectly square boxes have been contorted out of shape by the warp function.
+
+###### IN A NOISE CONFIG
+
+To use domain warping, we will need to set the `type` to `DomainWarp`, and specify two additional required keys `function` and `warp`. As you may have already guessed, both `function` and `warp` need to be set to a noise config, similar to how [fractalizers](#fractal-noise) accept an input function:
+
+```yaml
+type: DomainWarp
+function:
+  type: ... # Noise config to be warped
+warp:
+  type: ... # Warp noise config
+```
+
+Additionally we can specify `amplitude` which determines how much the function defined in `function` will be warped by the `warp` function. Here is an example of a real noise config which warps low frequency simplex with another simplex function:
+
+```yaml
+type: DomainWarp
+function:
+  type: OpenSimplex2
+  frequency: 0.005
+warp:
+  type: OpenSimplex2
+amplitude: 20
+```
 
 <details>
 
@@ -454,76 +483,33 @@ To get a better idea of what's happening, let's better define the process:
 
 </details>
 
-### Range & Amplitude
+### Chained Functions
 
-It will be valuable to define the terms [*range*](https://en.wikipedia.org/wiki/Range_of_a_function) and [*amplitude*](https://en.wikipedia.org/wiki/Amplitude) in relation to noise to better understand what your noise is doing.
+Because some keys such as `function` and `warp` accept a noise config, something we can do is *feed a [domain warp](#domain-warping) function into another domain warp function*. In fact, we could feed **any** noise function into any other one, given it has a parameter that accepts a noise config. This is incredibly powerful, as it allows for constructing complex highly configurable systems of noise. Here is an example where we domain warp some [fractalized](#fractal-noise) simplex by more fractalized simplex (which has also been domain warped by more... fractalized simplex!):
 
-Range simply refers to the minimum and maximum a noise function can output. As explained earlier on, conventionally noise functions output values between `-1` and `1`, meaning that the **range** of a typical noise function is `[-1, 1]`. It's important to note that this isn't always the case and sometimes the 
+```yaml
+type: DomainWarp
+amplitude: 300
 
-Amplitude simply refers to how large the output of a noise function can be.  The amplitude of noise functions may be modified, usually during the process of calculations (either made internally by Terra, or externally via configuration).
-
-# Noise Functions
-
-## Samplers
-
-### Coherent
-
-#### Gradient
-
-##### Simplex
-
-###### - Simplex
-
-###### - OpenSimplex2
-
-###### - OpenSimplex2s
-
-##### - Gabor
-
-#### Value
-
-##### - Value
-
-##### - Value Cubic
-
-#### Cellular
-
-##### - Cellular
-
-### Random
-
-#### - White Noise
-
-#### - Gaussian Noise
-
-### Other Samplers
-
-#### - Image
-
-#### - Constant
-
-## Mutators
-
-### Normalizers
-
-#### - Linear Normalizer
-
-#### - Clamp Normalizer
-
-#### - Normal Redistributor
-
-### Fractalizers
-
-#### - Fractal Brownian Motion
-
-#### - Ping Pong
-
-#### - Ridged
-
-### - Domain Warp
-
-### - Kernel
-
-## Other Functions
-
-### - Expression
+function:
+  type: fBm
+  function:
+    type: OpenSimplex2
+    frequency: 0.002
+    
+warp:
+  type: DomainWarp
+  amplitude: 20
+  
+  function:
+    type: fBm
+    function:
+      type: OpenSimplex2
+      frequency: 0.003
+      
+  warp:
+    type: fBm
+    function:
+      type: OpenSimplex2
+      frequency: 0.02
+```
