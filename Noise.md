@@ -22,6 +22,7 @@ This page will explain some general technical concepts related to noise that are
     - [Fractal Noise](#fractal-noise)
     - [Domain Warping](#domain-warping)
     - [Chained Functions](#chained-functions)
+  - [Conclusion](#conclusion)
 
 <img src="images/noise/splashes/noise_preview.png" width="100%">
 
@@ -279,7 +280,7 @@ type: WhiteNoise
 salt: 2321
 ```
 
-Another thing to note is that most optional parameters have a pre-defined default value that is set when not specified. In the case of salt, by default it is set to `0`, meaning when the `salt` key is not included in a noise config, it will default to `0`.
+Another thing to note is that most optional parameters have a pre-defined default value that's set when not specified. When the `salt` key is not included in a noise config, it will default to it's predefined value `0`.
 
 ### Noise Tool
 
@@ -326,7 +327,7 @@ As a general rule of thumb:
 
 ###### IN A NOISE CONFIG
 
-Frequency can be defined in a [noise config](#noise-configs) for applicable `types`s via the `frequency` key like so:
+Frequency can be defined for applicable `types`s via the `frequency` key like so:
 
 ```yaml
 type: <Noise Type>
@@ -397,7 +398,7 @@ This is also another great example of noise [thresholding](#segmenting-noise) in
 
 ### Fractal Noise
 
-In some situations, [Coherent Noise](#coherent-noise) on its own may be far too smooth and uniform to produce '*realistic*' results. Looking at the images above, you may notice that they are quite *blobby*, which may not be desired for applications where more detail is required. This is where **fractal noise** comes in.
+In some situations, [Coherent Noise](#coherent-noise) on its own may be far too smooth and uniform to produce '*realistic*' results. Looking at the images above, you may notice plain simplex is quite *blobby*, which may not be desired for applications where more detail is required. This is where **fractal noise** comes in.
 
 The basic premise of fractal noise that we can produce more detail by stacking multiple of the same noise function on top of each other, where each successive function (called an **octave**) has a smaller [frequency](#frequency) and is weaker (see: [Range & Amplitude](#range--amplitude)). This process of progressively stacking incrementally smaller noise to produce a [fractal](https://en.wikipedia.org/wiki/Fractal) effect is referred to as [fractal Brownian motion](https://en.wikipedia.org/wiki/Fractional_Brownian_motion) (Commonly abreviated as fBm).
 
@@ -446,7 +447,7 @@ lacunarity: 2
 gain: 0.75
 ```
 
-Feel free to preview this config in the [Noise Tool](#noise-tool), and have an experiment with each parameter to see what they do. To see all available fractalizers and their parameters, please refer to the [Noise Configuration](./Noise-Options) documentation.
+Feel free to preview this config in the [Noise Tool](#noise-tool), and have an experiment with each parameter to see what they all do. To see all available fractalizers and their parameters, please refer to the [Noise Configuration](./Noise-Options) documentation.
 
 ### Domain Warping
 
@@ -491,11 +492,13 @@ warp:
 amplitude: 20
 ```
 
+Again it's recommended that you try out this noise config in the [Noise Tool](#noise-tool) and see what changing each parameter does - What happens if you use `WhiteNoise` as a warp function instead?
+
 <details>
 
 <summary><b>Under The Hood</b> - The Math Behind Domain Warping</summary><br>
 
-To get a better idea of what's happening, let's better define the process:
+To get an in depth understanding of what's happening, let's explain the formula that is used to achieve domain warping:
 > 
 > * We will define `noise(coordinate)` as our function to be warped, where `coordinate` represents the input values (such as the familiar `X` and `Z` coordinates).
 > 
@@ -543,3 +546,7 @@ warp:
       type: OpenSimplex2
       frequency: 0.02
 ```
+
+## Conclusion
+
+Now that you've got an idea of [what noise is](#what-is-noise), [how it works](#noise-basics), and how you can [manipulate it](#manipulating-noise), you should now be equiped with the necessary  knowledge to start configuring your own fancy noise functions for use in your own custom world generation adventures! For more information on the available noise functions in Terra, please refer to the [Noise Configuration](./Noise-Options) documentation. If you have any further questions, feel free to ask us in our [Discord](https://discord.gg/PXUEbbF)!
