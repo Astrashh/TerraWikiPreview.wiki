@@ -11,10 +11,10 @@ This page will explain some general technical concepts related to noise that are
     - [Seeds](#seeds)
     - [Flavors of Noise](#flavors-of-noise)
     - [Multidimensional Noise](#multidimensional-noise)
-    - [Segmenting Noise](#segmenting-noise)
+    - [Segmentation](#segmentation)
     - [Applying Noise to World Generation](#applying-noise-to-world-generation)
     - [Coherent Noise](#coherent-noise)
-    - [More on Segmentation](#more-on-segmentation)
+    - [Noise Segmentation](#noise-segmentation)
 - [Manipulating Noise](#manipulating-noise)
   - [Noise Configs](#noise-configs)
     - [Noise Tool](#noise-tool)
@@ -57,17 +57,22 @@ Here we will cover some key points is grasping noise in Terra. If you feel like 
 
 ### Demonstration
 
-Let's begin with a demonstration displaying the most basic process of 'creating' noise. We will use a theoretical implementation of a noise function called [*white noise*](https://en.wikipedia.org/wiki/White_noise), and generate some values with it. Explaining how exactly our *white noise* function creates these values is outside the scope of this guide, however is not essential in understanding the general idea. **Conventionally, the values outputted by a noise function will be within a range of -1 to 1.**
+Let's begin with a demonstration displaying the most basic process of 'creating' noise. We will use a theoretical implementation of a noise function called [*white noise*](https://en.wikipedia.org/wiki/White_noise), and generate some values with it. Explaining how exactly our *white noise* function creates these values is outside the scope of this guide, however is not essential in understanding the general idea.
 
- We will perform a couple samples with our function, using numbers 1 - 10 as an input, and record the outputs as both a number and a shade from black to white (where -1 is black, and 1 is white). We will also round the output to one decimal place for simplicity. *(Typical outputs will produce decimals with **much higher** precision than just one decimal place!)*
+ We will perform a couple samples with our function, using numbers 1 - 10 as an input, and record the outputs as both a number and a shade from black to white. **Conventionally, the values outputted by a noise function will be within a range of -1 to 1.** We can visualize the relationship between the value and shade on a number line as such:
+
+ <img src="images/noise/basic_example-04.png" width="75%">
+ 
+ 
+ We will also round the output to one decimal place for simplicity. *(Typical outputs will produce decimals with **much higher** precision than just one decimal place!)*
 
 ###### MODEL
 
 ```none
-┌────────────────────┐   ┌─────────────┐   ┌───────────────────┐
-│  Input parameters  │ → > White Noise > → │ Randomized output │
-├────────────────────┤   │   Function  │   └───────────────────┘
-│ Number from 1 - 10 │   └─────────────┘
+┌────────────────────┐   ┌─────────────┐   ┌──────────────────────┐
+│  Input parameters  │ → > White Noise > → │  Randomized output   │
+├────────────────────┤   │   Function  │   │ within range [-1, 1] │
+│ Number from 1 - 10 │   └─────────────┘   └──────────────────────┘
 └────────────────────┘
 ```
 
@@ -104,6 +109,12 @@ Expanding on our basic model of noise generation we have:
 
 Here is an example using two different seeds to produce different outputs, using the same inputs and noise function from the example above.
 
+`Seed = 0`
+
+<img src="images/noise/basic_example-01.png" alt="10 samples of white noise" width="75%">
+
+`Seed = 1`
+
 <img src="images/noise/basic_example-02.png" alt="10 samples of white noise" width="75%">
 
 One usage of seeds that you might be familiar with is minecraft world seeds. A vanilla minecraft world seed gets inserted into the many different noise functions that govern vanilla world generation, resulting in completely different worlds per seed (since each noise function will return a completely new set of values for each unique seed). Combined with [determinism](#determinism), we're able to produce new unique randomized worlds by picking a random seed, while also being able to generate the exact same world* provided we use the same seed.
@@ -112,7 +123,7 @@ One usage of seeds that you might be familiar with is minecraft world seeds. A v
 
 > Some noise functions in vanilla generation use the same seed for every world (meaning they don't factor in the world seed), which can result in every world generating a certain characteristic the exact same way. One notable example - the function that controls bedrock formation uses a static seed for every world, leading every vanilla generated world  to share the same random configuration of bedrock.
 
-Within Terra world generation, all* noise functions use a combination of the world seed and a value called **salt**, to determine its own seed. Salt is a number you specify when defining noise configurations, and simply gets added to the world seed. This allows individual noise configurations to use new sets of output values, while sharing the same base noise function.
+Within Terra world generation, all noise producing functions use a combination of the world seed and a value called **salt**, to determine its own seed. Salt is a number you specify when defining noise configurations, and simply gets added to the world seed. This allows individual noise configurations to use new sets of output values, while sharing the same base noise function.
 
 ### Flavors of Noise
 
@@ -161,7 +172,7 @@ What we have done here is essentially produced a random image using our *white n
 
 Many noise algorithms support an arbitrary amount of inputs, meaning that we can sample noise in any number of dimensions. Typically, we will only use up to three dimensions in Terra, where each input corresponds to the position on each axis `X`, `Y`, and `Z`.
 
-### Segmenting Noise
+### Segmentation
 
 [Segmentation](https://en.wikipedia.org/wiki/Image_segmentation) in this context refers to splitting a set of values into several parts based on the range each value fits in to.
 
@@ -248,11 +259,35 @@ To get a better idea of the difference, here is a visualization of two different
 
 As you can see, the coherent noise example has a discernible structure where output values are smooth, compared to the random noise example where there's no apparent structure. The coherent noise function used above is known as **Simplex noise**, and is one of the many flavours of noise provided in Terra.
 
-### More on Segmentation
+### Noise Segmentation
 
-Now that we have introduced coherent noise, we can provide a better visual example of [noise segmentation](#segmenting-noise). Let's use a couple colors in the order `red`, `yellow`, `green` and `blue`, and distribute them across a noise function via segmentation. Since we know that [noise outputs will generally be between -1 and 1](#demonstration), what we will need to do is assign each color its own a range *within* the `[-1 to 1]` output range. To do this, it's helpful to visualize things on a number line like so:
+Now that we have introduced coherent noise, we can provide a better visual example of noise [segmentation](#segmenting-noise). Let's use the following list of colors and distribute them across a noise function via segmentation:
 
-Since segmentation relies upon grouping values based on the range they fit in, we will need to 
+```yaml
+colors:
+  - Red
+  - Yellow
+  - Green
+  - Blue
+  ```
+
+ Since we know that [noise outputs will generally be between -1 and 1](#demonstration), we will need to assign each color its own a range *within* the output range `[-1, 1]`. To do this, it's helpful to visualize things on a number line like so:
+
+<img src="images/noise/basic_example-05.png" width="75%">
+
+From this we can intuitively see that `blue` corresponds to the range `[-1, 0.5]`, `green` to `[-0.5, 0]` and so on. Thankfully, you won't ever have to define every range required for segmentation by hand, as Terra will automatically segment noise for you, but it's still useful to get an idea of what is happening behind the scenes. Let's finally segment some *simplex noise* by categorizing the output values into our colors based on the range they fit in.
+
+<img src="images/noise/posterized_opensimplex2_64x64.png" width="25%">
+
+This is where the usefulness of segmentation comes in - *we can treat these colors as anything*, whether that is a set of biomes, a pattern of blocks, or anything else that requires a list and a noise function. For example, `red` could represent a tropical island biome, `yellow` a beach, `green` shallow ocean, and `blue` deep ocean. Generally lists like this will be defined as a [weighted pool](./Weighted-Pools) such that you can easily weigh certain items to take up more space as needed. As an example, here is what our new biome list may look like:
+
+```yaml
+biomes:
+  - TROPICAL_ISLAND: 1
+  - BEACH: 1
+  - SHALLOW_OCEAN: 1
+  - DEEP_OCEAN: 1
+```
 
 # Manipulating Noise
 
@@ -397,11 +432,11 @@ layers:
     materials: "minecraft:stone"
 ```
 
-The usage of noise here controls the arrangement of the *[weighted pool](./Weighted-Pools)* of materials highlighted in red. To get a better idea of the relationship, here is a screenshot of a biome which uses the above palette configuration:
+The usage of noise here controls the arrangement of the [weighted pool](./Weighted-Pools) of materials highlighted in red. To get a better idea of the relationship, here is a screenshot of a biome which uses the above palette configuration:
 
 <img src="images/noise/palette_example.png" width="75%">
 
-This is also another great example of noise [thresholding](#segmenting-noise) in action with weighted pools. You can see our `OpenSimplex2` function has been segmented equally between grass blocks and dirt, giving us a nice random pattern of surface blocks in the biome.
+This is also another great example of [noise segmentation](#noise-segmentation) in action with weighted pools. You can see our `OpenSimplex2` function has been segmented equally between grass blocks and dirt, giving us a nice random pattern of surface blocks in the biome.
 
 ### Fractal Noise
 
@@ -556,4 +591,4 @@ warp:
 
 ## Conclusion
 
-Now that you've got an idea of [what noise is](#what-is-noise), [how it works](#noise-basics), and how you can [manipulate it](#manipulating-noise), you should now be equiped with the necessary  knowledge to start configuring your own fancy noise functions for use in your own custom world generation adventures! For more information on the available noise functions in Terra, please refer to the [Noise Configuration](./Noise-Options) documentation. If you have any further questions, feel free to ask us in our [Discord](https://discord.gg/PXUEbbF)!
+Now that you've got an idea of [what noise is](#what-is-noise), [how it works](#noise-basics), and how you can [manipulate it](#manipulating-noise), you should now be equiped with the necessary  knowledge to start configuring your own fancy noise functions for use in your own customized world generation! For more information on the available noise functions in Terra, please refer to the [Noise Configuration](./Noise-Options) documentation. If you have any further questions, feel free to ask us in our [Discord](https://discord.gg/PXUEbbF)!
