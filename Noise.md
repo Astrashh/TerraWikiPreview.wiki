@@ -14,6 +14,7 @@ This page will explain some general technical concepts related to noise that are
     - [Segmenting Noise](#segmenting-noise)
     - [Applying Noise to World Generation](#applying-noise-to-world-generation)
     - [Coherent Noise](#coherent-noise)
+    - [More on Segmentation](#more-on-segmentation)
 - [Manipulating Noise](#manipulating-noise)
   - [Noise Configs](#noise-configs)
     - [Noise Tool](#noise-tool)
@@ -56,7 +57,7 @@ Here we will cover some key points is grasping noise in Terra. If you feel like 
 
 ### Demonstration
 
-Let's begin with a demonstration displaying the most basic process of 'creating' noise. We will use a theoretical implementation of a noise function called [*white noise*](https://en.wikipedia.org/wiki/White_noise), and generate some values with it. Explaining how exactly our *white noise* function creates these values is outside the scope of this guide, however is not essential in understanding the general idea.
+Let's begin with a demonstration displaying the most basic process of 'creating' noise. We will use a theoretical implementation of a noise function called [*white noise*](https://en.wikipedia.org/wiki/White_noise), and generate some values with it. Explaining how exactly our *white noise* function creates these values is outside the scope of this guide, however is not essential in understanding the general idea. **Conventionally, the values outputted by a noise function will be within a range of -1 to 1.**
 
  We will perform a couple samples with our function, using numbers 1 - 10 as an input, and record the outputs as both a number and a shade from black to white (where -1 is black, and 1 is white). We will also round the output to one decimal place for simplicity. *(Typical outputs will produce decimals with **much higher** precision than just one decimal place!)*
 
@@ -82,7 +83,7 @@ Simple, right? All our noise function does is convert one value to another. You 
 
 ### Determinism
 
-One requirement of Terra noise functions is that the output must be *deterministic*, meaning given any input, the output must always be the same. This means we can reliably re-produce any 'random' results we get from noise functions by feeding it the same input.
+One requirement of Terra noise functions is that the output must be [*deterministic*](https://en.wikipedia.org/wiki/Deterministic_system), meaning given any input, the output must always be the same. This means we can reliably re-produce any 'random' results we get from noise functions by feeding it the same input.
 
 Going off the results above, when passing the number `5` to our *white noise* function, we will always get the number `0.4` back.
 
@@ -105,7 +106,7 @@ Here is an example using two different seeds to produce different outputs, using
 
 <img src="images/noise/basic_example-02.png" alt="10 samples of white noise" width="75%">
 
-One example of using seeds that you might be familiar with is the minecraft world seed. A vanilla minecraft world seed gets inserted into the many different noise functions that govern vanilla world generation, resulting in completely different worlds per seed, since each noise function will return a completely new set of values.
+One usage of seeds that you might be familiar with is minecraft world seeds. A vanilla minecraft world seed gets inserted into the many different noise functions that govern vanilla world generation, resulting in completely different worlds per seed (since each noise function will return a completely new set of values for each unique seed). Combined with [determinism](#determinism), we're able to produce new unique randomized worlds by picking a random seed, while also being able to generate the exact same world* provided we use the same seed.
 
 ###### VANILLA BEDROCK GENERATION TRIVIA
 
@@ -246,6 +247,12 @@ To get a better idea of the difference, here is a visualization of two different
 <img src="images/noise/opensimplex2_64x64.png" width="25%">
 
 As you can see, the coherent noise example has a discernible structure where output values are smooth, compared to the random noise example where there's no apparent structure. The coherent noise function used above is known as **Simplex noise**, and is one of the many flavours of noise provided in Terra.
+
+### More on Segmentation
+
+Now that we have introduced coherent noise, we can provide a better visual example of [noise segmentation](#segmenting-noise). Let's use a couple colors in the order `red`, `yellow`, `green` and `blue`, and distribute them across a noise function via segmentation. Since we know that [noise outputs will generally be between -1 and 1](#demonstration), what we will need to do is assign each color its own a range *within* the `[-1 to 1]` output range. To do this, it's helpful to visualize things on a number line like so:
+
+Since segmentation relies upon grouping values based on the range they fit in, we will need to 
 
 # Manipulating Noise
 
