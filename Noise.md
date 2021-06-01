@@ -23,7 +23,7 @@ This page will explain some general technical concepts related to noise that are
     - [Fractal Noise](#fractal-noise)
     - [Domain Warping](#domain-warping)
     - [Chained Functions](#chained-functions)
-  - [Conclusion](#conclusion)
+- [Conclusion](#conclusion)
 
 <img src="images/noise/splashes/noise_preview.png" width="100%">
 
@@ -142,7 +142,7 @@ The phrase 'multidimensional noise' may sound intimidating, but don't worry, it'
 
 The simplest example of multidimensional noise is just adding one extra input to our noise function, for a grand total of 2 inputs. Conveniently, that gives us 2 dimensions, thus we can easily display a set of 2D samples in a grid. We will refer to the first input as `X`, and the second as `Z`.
 
-In a new example, let's use a range of 1 - 3 for both `X` and `Z`, giving us a total of 9 samples (3 x 3). We will only label the `X` & `Z` axes, as well the reference point `X = 0`, `Z = 0` for the sake of simplicity.
+In a new example, let's use a range of 1 - 3 for both `X` and `Z`, giving us a total of 9 samples (3 x 3). We will only label the `X` & `Z` axes for the sake of simplicity.
 
 ###### TWO DIMENSIONAL MODEL
 
@@ -162,11 +162,11 @@ In a new example, let's use a range of 1 - 3 for both `X` and `Z`, giving us a t
 
 As you can see, all we have done is add another dimension to our white noise function, allowing for noise to be depicted as a 2D grid, rather than a list of values.
 
-Taking this experiment further, let's use a larger sample size. This time we will sample a grid of 64 x 64 points, where each sample will be represented as a single pixel.
+Taking this experiment further, let's use a larger sample size of 64 x 64:
 
 <img src="images/noise/whitenoise64x64.png" alt="10 samples of white noise" width="25%">
 
-What we have done here is essentially produced a random image using our *white noise* function. By default, we will assume the above format of visualizing noise in 2D as an image.
+What we have done here is essentially produced a random image using our *white noise* function. By default, we will assume the above format of visualizing noise in 2D as an image, where each output value represents a greyscale pixel.
 
 ###### HIGHER DIMENSIONS
 
@@ -206,7 +206,7 @@ You might be wondering: *How does this information translate to generating an en
 
 Let's say we have a patch of land, and we want to generate some tall grass on it, how would we determine where the grass goes? The first thing we will want to do is define some basic rules for generating grass, before we get to the part where noise is involved:
 
-- `Grass` may only generate on top of `Brass Blocks`.
+- `Grass` may only generate on top of `Grass Blocks`.
 - `Grass` may only replace `Air`.
 
 Simple enough, now we know that grass will only generate where appropriate. With only these rules however, we would end up with grass on top of every single grass block! What if we only wanted it on *some* grass blocks? Well we can use our *white noise* function for that!
@@ -322,7 +322,7 @@ type: WhiteNoise
 salt: 2321
 ```
 
-Another thing to note is that most optional parameters have a pre-defined default value that's set when not specified. When the `salt` key is not included in a noise config, it will default to it's predefined value `0`.
+Another thing to note is that most optional parameters have a pre-defined default value that's set when not specified. When the `salt` key is not included in a noise config, it will default to its predefined value `0`.
 
 ### Noise Tool
 
@@ -442,7 +442,7 @@ This is also another great example of [noise segmentation](#noise-segmentation) 
 
 In some situations, [Coherent Noise](#coherent-noise) on its own may be far too smooth and uniform to produce '*realistic*' results. Looking at the images above, you may notice plain simplex is quite *blobby*, which may not be desired for applications where more detail is required. This is where **fractal noise** comes in.
 
-The basic premise of fractal noise that we can produce more detail by stacking multiple of the same noise function on top of each other, where each successive function (called an **octave**) has a smaller [frequency](#frequency) and is weaker (see: [Range & Amplitude](#range--amplitude)). This process of progressively stacking incrementally smaller noise to produce a [fractal](https://en.wikipedia.org/wiki/Fractal) effect is referred to as [fractal Brownian motion](https://en.wikipedia.org/wiki/Fractional_Brownian_motion) (Commonly abreviated as fBm).
+The basic premise of fractal noise that we can produce more detail by stacking multiple of the same noise function on top of each other, where each successive function (called an **octave**) has a higher [frequency](#frequency) and a scaled down output value (making it contribute less to the overall noise). This process of progressively stacking incrementally smaller noise layers to produce a [fractal](https://en.wikipedia.org/wiki/Fractal) effect is referred to as [fractal Brownian motion](https://en.wikipedia.org/wiki/Fractional_Brownian_motion) (Commonly abreviated as fBm).
 
 It might sound quite complicated in writing, so we can demonstrate this concept visually to get a better idea of what's happening:
 
@@ -456,7 +456,7 @@ It might sound quite complicated in writing, so we can demonstrate this concept 
 
 <img src="images/noise/fractal/opensimplex2_4_octaves.png" width="24.5%">
 
-As you can see, the more octaves we add, the more detailed the noise gets. This is the main application of fractal noise - to produce more detail, especially at lower frequencies where detail is sparse.
+As you can see, the more octaves we add, the more detailed the noise gets. This is the main application of fractal noise - to produce more detail, especially at lower frequencies where detail is sparse. You won't have to worry about the exact math behind how each octave gets stacked, as Terra will handle all of that for you.
 
 ###### IN A NOISE CONFIG
 
@@ -589,6 +589,6 @@ warp:
       frequency: 0.02
 ```
 
-## Conclusion
+# Conclusion
 
-Now that you've got an idea of [what noise is](#what-is-noise), [how it works](#noise-basics), and how you can [manipulate it](#manipulating-noise), you should now be equiped with the necessary  knowledge to start configuring your own fancy noise functions for use in your own customized world generation! For more information on the available noise functions in Terra, please refer to the [Noise Configuration](./Noise-Options) documentation. If you have any further questions, feel free to ask us in our [Discord](https://discord.gg/PXUEbbF)!
+Now that you've got an idea of [what noise is](#what-is-noise), [how it works](#noise-basics), and a couple ways of [manipulating it](#manipulating-noise), you should now be equiped with the necessary  knowledge to start configuring your own fancy noise functions for use in your own customized world generation! For more information on the available noise functions in Terra, please refer to the [Noise Configuration](./Noise-Options) documentation. If you have any further questions, feel free to ask us in our [Discord](https://discord.gg/PXUEbbF)!
