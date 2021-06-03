@@ -125,6 +125,8 @@ A world will require *at least one biome* to generate terrain. A biome in Terra 
 
 A 'YAML file' simply refers to a text document with one of the extensions `.yml`/`.yaml`, which contains contents that abide by the [YAML spec](https://yaml.org/spec/). In Terra we only use the `.yml` extension for YAML files, which are also generally referred to as 'config files'.
 
+Creating a config file is as simple as creating a new text file with the extension `.yml`.
+
 ## Creating the Files
 
 The following steps will walk you through how to create a bare-bones config pack from scratch. *Click each step to expand for instructions.*
@@ -132,6 +134,8 @@ The following steps will walk you through how to create a bare-bones config pack
 <details>
 
 <summary><b>1.</b> <i><b>Create a pack directory</b> that will store all the files for the pack.</i></summary>
+
+---
 
 - Navigate to your *packs directory*, this will be a folder contained in the Terra directory (covered in [Enabling Debug Mode](#enabling-debug-mode)) under the name `packs`.
 
@@ -152,6 +156,8 @@ From now on we will refer to this folder as the **pack directory**.
 <details>
 
 <summary><b>2.</b> <i>Now that you have a pack directory, you will need to <b>create a pack manifest</b>.</i></summary>
+
+---
 
 - Create a new config file([?](#a-note-on-yaml)) within your pack directory called `pack` - this file is your pack manifest.
 
@@ -190,6 +196,8 @@ You should now have a config file called `pack.yml` inside your pack directory, 
 <details>
 
 <summary><b>3.</b> <i>Now you will need to <b>create a biome configuration</b> so the generator will have a biome to generate.</i></summary>
+
+---
 
 - Create a new folder within your pack directory called `biomes`.
   
@@ -239,6 +247,8 @@ You should now have a configuration file located in the biomes folder like so `p
 <details>
 
 <summary><b>4.</b> <i>Finally, you will need to <b>add your new biome to the pack manifest</b>, so it can generate in the world.</i></summary>
+
+---
 
 - Open your pack manifest in your editor.
 
