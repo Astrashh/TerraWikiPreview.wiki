@@ -52,11 +52,11 @@ Once you have enabled debug mode, you should also ensure you have access to your
 
 1. Start the launcher and navigate to the settings page by clicking on this button in the bottom left:
 
-    <img src="../images/pack-dev/mojang-launcher/settings.png">
+    <img src="images/pack-dev/mojang-launcher/settings.png">
 
 2. Enable displaying the output log on game startup here:
 
-    <img src="../images/pack-dev/mojang-launcher/open_output_log.png">
+    <img src="images/pack-dev/mojang-launcher/open_output_log.png">
 
 3. A window with the console log will now open when you start Minecraft.
 
@@ -70,7 +70,7 @@ Once you have enabled debug mode, you should also ensure you have access to your
 
 2. Enable console log display on launch:
 
-    <img src="../images/pack-dev/multimc-launcher/settings_enable_console.png">
+    <img src="images/pack-dev/multimc-launcher/settings_enable_console.png">
 
 3. A window with the console log will now open when you start Minecraft.
 
@@ -88,7 +88,7 @@ When developing config packs, a text editor will be the main tool you'll use, so
 > 
 > `Syntax Highlighting | No Syntax Highlighting`
 >
-> <img src="../images/pack-dev/editor/yaml_syntax_highlighting_comparison.png" width="75%">
+> <img src="images/pack-dev/editor/yaml_syntax_highlighting_comparison.png" width="75%">
 
 </details>
 
@@ -98,7 +98,7 @@ When developing config packs, a text editor will be the main tool you'll use, so
 
 > Using a text editor which lets you open entire folders as projects rather than just individual files will make pack development more streamlined and convenient. The ability to quickly swap between configs, view your pack hierarchy at a glance, and manage subdirectories within your text editor is a must if you want to get things done conveniently. This will save you plenty of time not having to manage both an external file explorer on top of text editor tabs and or instances.
 > 
-> <img src="../images/pack-dev/editor/file_explorer.png" width="40%">
+> <img src="images/pack-dev/editor/file_explorer.png" width="40%">
 
 </details>
 
@@ -207,7 +207,9 @@ A world will require *at least one biome* to generate terrain. A biome in Terra 
           # For now, just know this equation will generate flat land at Y = 64.
 
         palette:
-        - "BLOCK:minecraft:stone": 255
+          # A list of blocks that the terrain in the biome will consist of.
+          # In this case, Terra will generate stone everywhere there is land below Y = 255.
+          - "BLOCK:minecraft:stone": 255
         ```
 
 2. Duplicate an existing pack to serve as a template:
