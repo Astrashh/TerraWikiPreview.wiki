@@ -11,7 +11,7 @@ This guide will outline the process of creating a new Terra configuration pack f
   - [Onwards!](#onwards)
 
 While Terra has a very intuitive config system, this does **not** mean creating a decent config is a simple task!
-Procedural world generation contains a lot of moving parts and can get quite complex depending on in-depth you want to get. This guide will provide a foundation of knowledge required to build your own world generator in Terra from scratch, while remaining as beginner friendly as possible. If you get stuck at any stage, or need some clarification, be sure to
+Procedural world generation contains a lot of moving parts and can get quite complex, depending on in-depth you want to get. This multi-part guide will provide a foundation of knowledge required to build your own world generator in Terra from scratch, while remaining as beginner friendly as possible. If you get stuck at any stage, or need some clarification, be sure to
 **ask for help** if you need it! We'll be happy to help you in our [Discord server](https://discord.gg/PXUEbbF).
 
 # Preparation
@@ -23,7 +23,7 @@ This section goes over the basic setup preceding actual config pack development,
 Before beginning development on a new pack, you will need a suitable server or client to test with. We recommend using a [Fabric](https://fabricmc.net/) client to develop config packs on, however this choice is up to you. You can refer to the [Quick Start Guide](./Quick-Start-Guide) to find instructions on how to set up Terra for each platform.
 
 ```diff
-! Do not follow the following steps on any live production environment !
+! Do not follow the the rest of this guide on any live production environment !
 ```
 
 #### Enabling Debug Mode
@@ -127,9 +127,11 @@ A 'YAML file' simply refers to a text document with one of the extensions `.yml`
 
 ## Creating the Files
 
+The following steps will walk you through how to create a bare-bones config pack from scratch. *Click each step to expand for instructions.*
+
 <details>
 
-<summary><b>1.</b> <i>First we will need to <b>create a folder</b> that will store all the files for the pack.</i></summary>
+<summary><b>1.</b> <i><b>Create a pack directory</b> that will store all the files for the pack.</i></summary>
 
 - Navigate to your *packs directory*, this will be a folder contained in the Terra directory (covered in [Enabling Debug Mode](#enabling-debug-mode)) under the name `packs`.
 
@@ -149,7 +151,7 @@ From now on we will refer to this folder as the **pack directory**.
 
 <details>
 
-<summary><b>2.</b> <i>Now that we have a pack directory, we will need to <b>create a pack manifest</b>.</i></summary>
+<summary><b>2.</b> <i>Now that you have a pack directory, you will need to <b>create a pack manifest</b>.</i></summary>
 
 - Create a new config file([?](#a-note-on-yaml)) within your pack directory called `pack` - this file is your pack manifest.
 
@@ -187,7 +189,7 @@ You should now have a config file called `pack.yml` inside your pack directory, 
 
 <details>
 
-<summary><b>3.</b> <i>Now we will need to <b>create a biome configuration</b> so our generator will have a biome to generate.</i></summary>
+<summary><b>3.</b> <i>Now you will need to <b>create a biome configuration</b> so the generator will have a biome to generate.</i></summary>
 
 - Create a new folder within your pack directory called `biomes`.
   
@@ -236,7 +238,7 @@ You should now have a configuration file located in the biomes folder like so `p
 
 <details>
 
-<summary><b>4.</b> <i>We will then need to <b>add our new biome to the pack manifest</b>, so it can generate in the world.</i></summary>
+<summary><b>4.</b> <i>Finally, you will need to <b>add your new biome to the pack manifest</b>, so it can generate in the world.</i></summary>
 
 - Open your pack manifest in your editor.
 
