@@ -137,9 +137,9 @@ The following steps will walk you through how to create a bare-bones config pack
 
 ---
 
-- Navigate to your *packs directory*, this will be a folder contained in the Terra directory (covered in [Enabling Debug Mode](#enabling-debug-mode)) under the name `packs`.
+- Navigate to your *pack**s** directory* (not to be confused with *pack directory*), this will be a folder contained in the Terra directory (covered in [Enabling Debug Mode](#enabling-debug-mode)) under the name `packs`.
 
-- Once you have navigated there, create a new folder and name it `tutorial` - this name is not important and could be anything you'd like it to be, however for the sake of explanation we will use the name `tutorial`.
+- Once you have navigated there, create a new folder. The name of this folder is not important and could be anything you'd like it to be, but for the sake of explanation we will name the folder `tutorial`.
 
 You should now have a folder with the following path:
 
@@ -159,23 +159,25 @@ From now on we will refer to this folder as the **pack directory**.
 
 ---
 
-- Create a new config file([?](#a-note-on-yaml)) within your pack directory called `pack` - this file is your pack manifest.
+- Create a new config file([?](#a-note-on-yaml)) within your pack directory called `pack.yml` - this file is your pack manifest.
 
-- Open the pack manifest in your [editor of choice](#picking-a-text-editor) and add the following lines to the file:
+- Open the pack manifest in your [editor of choice](#picking-a-text-editor) and add the following line to the file:
 
     ```yaml
     id: <Pack Name>
     ```
 
-    > If your editor has a [built-in file explorer](#picking-a-text-editor), then you can simply open the pack directory as a project instead of opening each individual file.
+    > If your editor has a [built-in file explorer](#picking-a-text-editor), then you can simply open the pack directory as a project instead of opening singular files.
 
 - Replace `<Pack Name>` with whatever you'd like to use as a pack ID. It's convention to use all uppercase characters and replace spaces with underscores `_`. For this guide we will use the ID `TUTORIAL`.
 
-    Here is an example of what that might look like:
+    Here is an example of what your pack manifest should look like:
 
     ```yaml
-    id: TUTORIAL # It's convention to use uppercase for IDs
+    id: TUTORIAL
     ```
+
+    During [world creation](./Creating-a-Terra-World), this is the ID that will be used to tell Terra what pack to use when generating.
 
     *Optionally*, you can also add yourself as an author, as well as specify a version for your pack like so:
 
@@ -185,8 +187,6 @@ From now on we will refer to this folder as the **pack directory**.
     version: 1.0.0  # Optional
     ```
 
-    During [world creation](./Creating-a-Terra-World), this is the ID that will be used to tell Terra what pack to use when generating.
-
 You should now have a config file called `pack.yml` inside your pack directory, which contains a pack ID, and optionally an author and or version.
 
 ---
@@ -195,7 +195,7 @@ You should now have a config file called `pack.yml` inside your pack directory, 
 
 <details>
 
-<summary><b>3.</b> <i>Now you will need to <b>create a biome configuration</b> so the generator will have a biome to generate.</i></summary>
+<summary><b>3.</b> <i>After creating a pack manifest, you will need to <b>create a biome configuration</b> so the generator will have a biome to generate.</i></summary>
 
 ---
 
@@ -276,8 +276,9 @@ You should now have a configuration file located in the biomes folder like so `p
 
     ```yaml
     noise:
-      temporary:
-        type: CONSTANT
+      temporary:       # This line
+        type: CONSTANT # and this line
+                       # will be removed later
     ```
 
     In the future, this extra part won't be needed in the step, as this won't be used in a minimal pack. For now, you don't need to worry about its purpose, however we will revisit this later down the line.
