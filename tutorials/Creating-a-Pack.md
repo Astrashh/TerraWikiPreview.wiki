@@ -10,8 +10,10 @@ This guide will outline the process of creating a new Terra configuration pack f
   - [Creating the Files](#creating-the-files)
   - [Onwards!](#onwards)
 
-While Terra has a very intuitive config system, this does **not** mean creating a decent config is a simple task!
-Procedural world generation contains a lot of moving parts and can get quite complex, depending on in-depth you want to get. This multi-part guide will provide a foundation of knowledge required to build your own world generator in Terra from scratch, while remaining as beginner friendly as possible. If you get stuck at any stage, or need some clarification, be sure to
+While Terra has a very intuitive config system, this does **not** mean creating a decent config pack is a simple task!
+Procedural world generation contains a lot of moving parts and can get quite complex depending on how in-depth you want to get. Pack development can also be *very rewarding*. Being able to create, experiment, and modify worlds to your exact specification can be both a creative and enjoyable exercise. On top of that, you can then *play in your personal custom tailored worlds*, whether that is just by yourself, or with your friends on a server.
+
+ This multi-part guide will provide a foundation of knowledge required to build your own world generator in Terra from scratch, while remaining as beginner friendly as possible. If you get stuck at any stage, or need some clarification, be sure to
 **ask for help** if you need it! We'll be happy to help you in our [Discord server](https://discord.gg/PXUEbbF).
 
 # Preparation
@@ -301,6 +303,13 @@ noise:
 ---
 
 </details>
+
+After creating the necessary files above, you should start your server / client and check your console([?](#accessing-console)) to see if your pack has loaded correctly. If everything loaded correctly, you should see this in your console:
+
+```none
+[XX:XX:XX INFO]: [Terra] Loading config pack "<PACK NAME>"
+[XX:XX:XX INFO]: [Terra] <PACK NAME> <PACK VERSION> by <AUTHOR> loaded in XXXX.XXXXms.
+```
 
 ## Onwards!
 
