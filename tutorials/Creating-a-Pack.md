@@ -1,6 +1,8 @@
-This guide will outline the process of creating a new Terra configuration pack from scratch. If you haven't already, check out [Config Packs](./Config-Packs) for more information about config packs before continuing.
-
 If you want to **modify an existing pack** rather than creating your own from scratch, please refer to **[this](./Modifying-a-Pack)** guide instead.
+
+---
+
+This guide will outline the process of creating a new Terra configuration pack from scratch. If you haven't already, check out [Config Packs](./Config-Packs) for more information about config packs before continuing.
 
 - [Preparation](#preparation)
     - [Setting Up Your Test Environment](#setting-up-your-test-environment)
