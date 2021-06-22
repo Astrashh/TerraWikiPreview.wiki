@@ -1,6 +1,4 @@
-Read [Config Packs](./Config-Packs) if you haven't already!
-
-This section goes over some general information, and the basic setup preceding actual config pack development, including setting up a test server / client and an appropriate development workspace.
+This section goes over some general information, and the basic setup preceding actual config pack development, including setting up a test server / client and an appropriate development workspace. ([Unsure what a Config Pack is?](./Config-Packs))
 
 ### Setting Up Your Test Environment
 

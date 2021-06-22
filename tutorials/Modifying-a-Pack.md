@@ -116,16 +116,7 @@ your new config pack!
 
 </details>
 
-#### Let's Recap
-
-* You now have a copy of a config pack, called `EXAMPLE`.
-
-* The pack is running on your test environment, and the default world is assigned to the
-generate using the pack.
-
-* You have a workspace in a [suitable text-editor](#editor-tip) set up to work on this new config.
-
-### Onwards!
+### Onwards
 
 Once you have successfully set up your own Terra config pack, you may continue to the
 [Configuring Your Pack](./Configuring-Your-Pack) page, where we will cover pack configuration.
