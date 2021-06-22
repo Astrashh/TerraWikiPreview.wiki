@@ -3,9 +3,11 @@ If you want to **create a new pack from scratch** rather than modifying an exist
 
 ---
 
-This guide will outline the process of duplicating an existing Terra configuration pack for use in personal modification. If you haven't already, check out [Config Packs](./Config-Packs) for more information about config packs before continuing.
+This guide will outline the process of duplicating an existing Terra configuration pack for use in personal modification. If you haven't already, please read the [Config Development Introduction](./Config-Development-Introduction) for more information before continuing.
 
 ## Procedure
+
+The following steps will walk you through how to duplicate an existing config pack, and set it up for your own use. Click each step to expand for instructions.
 
 <details>
 
@@ -31,7 +33,7 @@ This will be dependent on what platform you're using:
 
 ---
 
-This involves simply creating a new folder inside the `packs` folder outlined in step 1. The name of this folder doesn't matter, so you're free to name it whatever you feel is suitable. This folder will henceforth be referred to as a **pack directory**.
+This involves simply creating a new folder inside the `packs` folder. The name of this folder doesn't matter, so you're free to name it whatever you feel is suitable. This folder will henceforth be referred to as a **pack directory**.
 
 ---
 
@@ -78,11 +80,11 @@ You should verify that the pack manifest is correctly nested like so:
 
 <details>
 
-<summary><b>5.</b> <i><b>Open the pack manifest</b> in a text editor of your choice.</i></summary>
+<summary><b>5.</b> <i><b>Edit the pack manifest</b> to fill out your information.</i></summary>
 
 1. Set up an ID for your new pack:
 
-    1. In your text editor, open up `pack.yml`, found in the root directory of the new config pack.
+    1. In your [text editor of choice](./Config-Development-Introduction#Picking-a-Text-Editor), open up `pack.yml`, found in the root directory of the new config pack.
 
     2. Within `pack.yml`, Change the `id` to the ID you wish to assign your
 config, as well as the `author` to your username like so:

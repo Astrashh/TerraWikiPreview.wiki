@@ -2,7 +2,7 @@ If you want to **modify an existing pack** rather than creating your own from sc
 
 ---
 
-This guide will outline the process of creating a new Terra configuration pack from scratch. If you haven't already, check out the [Config Development Introduction](./Config-Development-Introduction) for more information before continuing.
+This guide will outline the process of creating a new Terra configuration pack from the beginning. If you haven't already, please read the [Config Development Introduction](./Config-Development-Introduction) for more information before continuing.
 
 While Terra has a very intuitive config system, this does **not** mean creating a decent config pack is a simple task!
 Procedural world generation contains a lot of moving parts and can get quite complex depending on how in-depth you want to get. Pack development can also be *very rewarding*. Being able to create, experiment, and modify worlds to your exact specification can be both a creative and enjoyable exercise. On top of that, you can then *play in your personal custom tailored worlds*, whether that is just by yourself, or with your friends on a server.

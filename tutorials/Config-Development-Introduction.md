@@ -103,4 +103,4 @@ From this point on, you have the option of either beginning a new pack from scra
 
 #### [Modifying an Existing Pack](./Modifying-a-Pack)
 
-> Making changes to an existing pack is a more hands off approach where most of the heavy lifting has been done for you, great for if you just want to tweak a couple small details here and there.
+> Making changes to an existing pack is a more hands off approach where most of the heavy lifting has been done for you, great for if you just want to tweak a couple small details here and there. This guide won't explain as much as the 'from scratch' guide, so if you're having difficulties understanding what things do, we recommend following that in addition to this guide.
