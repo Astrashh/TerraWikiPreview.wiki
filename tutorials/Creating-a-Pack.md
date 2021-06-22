@@ -40,7 +40,7 @@ The following steps will walk you through how to create a bare-bones config pack
 
 ---
 
-- Navigate to your *pack**s** directory* (not to be confused with *pack directory*), this will be a folder contained in the Terra directory (covered in [Enabling Debug Mode](#enabling-debug-mode)) under the name `packs`.
+- Navigate to your *pack**s** directory* (not to be confused with *pack directory*), this will be a folder contained in the Terra directory (covered in [Enabling Debug Mode](./Config-Development-Introduction#enabling-debug-mode)) under the name `packs`.
 
 - Once you have navigated there, create a new folder. The name of this folder is not important and could be anything you'd like it to be, but for the sake of explanation we will name the folder `tutorial`.
 
@@ -64,13 +64,13 @@ From now on we will refer to this folder as the **pack directory**.
 
 - Create a new config file([?](#a-note-on-yaml)) within your pack directory called `pack.yml` - this file is your pack manifest.
 
-- Open the pack manifest in your [editor of choice](#picking-a-text-editor) and add the following line to the file:
+- Open the pack manifest in your [editor of choice](./Config-Development-Introduction#picking-a-text-editor) and add the following line to the file:
 
     ```yaml
     id: <Pack Name>
     ```
 
-    > If your editor has a [built-in file explorer](#picking-a-text-editor), then you can simply open the pack directory as a project instead of opening singular files.
+    > If your editor has a [built-in file explorer](./Config-Development-Introduction#picking-a-text-editor), then you can simply open the pack directory as a project instead of opening singular files.
 
 - Replace `<Pack Name>` with whatever you'd like to use as a pack ID. It's convention to use all uppercase characters and replace spaces with underscores `_`. For this guide we will use the ID `TUTORIAL`.
 
