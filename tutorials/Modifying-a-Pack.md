@@ -3,23 +3,84 @@ If you want to **create a new pack from scratch** rather than modifying an exist
 
 ---
 
-1. Duplicate an existing pack to serve as a template:
+This guide will outline the process of duplicating an existing Terra configuration pack for use in personal modification. If you haven't already, check out [Config Packs](./Config-Packs) for more information about config packs before continuing.
 
-    1. Navigate to the packs directory located at `plugins/Terra/packs`
+## Procedure
 
-    2. Extract the contents of the `default.zip` directory into a new folder.
+<details>
 
-        ###### TEMPLATE PACK
+<summary><b>1.</b> <i><b>Navigate to the packs directory.</b></i>
 
-        > Alternatively you can use the template configuration pack provided by Astrash, which provides minimal
-        configurations and annotated explanations. The GitHub repository can be found
-        [here](https://github.com/Astrashh/TerraTemplatePack).
+</summary>
 
-    3. Rename this new folder whatever want, this tutorial will call the new config folder `example`.
+---
 
-2. Open the new pack directory in a text editor of your choice.
+This will be dependent on what platform you're using:
 
-3. Set up an ID for your new pack:
+   - Forge & Fabric - `/config/Terra/packs`
+
+   - Bukkit - `/plugins/Terra/packs`
+
+---
+
+</details>
+
+<details>
+
+<summary><b>2.</b> <i><b>Create a new pack directory</b> for your new modified pack.</i></summary>
+
+---
+
+This involves simply creating a new folder inside the `packs` folder outlined in step 1. The name of this folder doesn't matter, so you're free to name it whatever you feel is suitable. This folder will henceforth be referred to as a **pack directory**.
+
+---
+
+</details>
+
+<details>
+
+<summary><b>3.</b> <i><b>Extract the contents of the specified pack</b> into your new pack directory.</i></summary>
+
+---
+
+If you just wish to modify the `DEFAULT` config pack, extract the contents of `default.zip` which will already be contained inside the pack directory. Otherwise, you can make a copy of whatever other pack you wish to modify.
+
+###### TEMPLATE PACK
+
+Alternatively you can use the template config pack if you want a simple baseline configuration to experiment with. In addition to being very simple, the template pack also contains annotated explanations for what many options do. The GitHub repository can be found
+[here](https://github.com/Astrashh/TerraTemplatePack).
+
+---
+
+</details>
+
+<details>
+
+<summary><b>4.</b> <i>Ensure you have the <b>correct directory structure</b>.</i></summary>
+
+---
+
+Terra requires a file called the **pack manifest** to be contained directly inside your pack directory to load correctly. The pack manifest specifies global pack wide configuration options, and will always have the file name `pack.yml`.
+
+You should verify that the pack manifest is correctly nested like so:
+
+```diff
++ CORRECT
+/packs/<PACK DIRECTORY>/pack.yml
+
+- INCORRECT
+/packs/<FOLDER>/<PACK DIRECTORY>/pack.yml   
+```
+
+---
+
+</details>
+
+<details>
+
+<summary><b>5.</b> <i><b>Open the pack manifest</b> in a text editor of your choice.</i></summary>
+
+1. Set up an ID for your new pack:
 
     1. In your text editor, open up `pack.yml`, found in the root directory of the new config pack.
 
@@ -51,11 +112,13 @@ config, as well as the `author` to your username like so:
 7. Stop your test server, delete the `world` folder, and start your server again. Your test server will now be using
 your new config pack!
 
+</details>
+
 #### Let's Recap
 
-* You now have a copy of the default / template config, called `EXAMPLE`.
+* You now have a copy of a config pack, called `EXAMPLE`.
 
-* The pack is running on your test server, and the default world is assigned to the
+* The pack is running on your test environment, and the default world is assigned to the
 generate using the pack.
 
 * You have a workspace in a [suitable text-editor](#editor-tip) set up to work on this new config.
