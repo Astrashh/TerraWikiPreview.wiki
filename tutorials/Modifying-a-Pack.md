@@ -1,4 +1,6 @@
 
+If you want to **create a new pack from scratch** rather than modifying an existing one, please refer to **[this](./Creating-a-Pack)** guide instead.
+
 1. Duplicate an existing pack to serve as a template:
 
     1. Navigate to the packs directory located at `plugins/Terra/packs`
