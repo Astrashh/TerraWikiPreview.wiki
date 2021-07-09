@@ -2,7 +2,7 @@
 
 [Home](./)  
 [Community Packs](./Community-Packs)  
-[Community Addons](./Community-Addons)  
+[Community Addons](./Addons)
 
 ###### GUIDES
 
@@ -10,6 +10,7 @@
 [Creating a Terra World](./Creating-a-Terra-World)  
 
 [Config Packs](./Config-Packs)  
+[Config Development Introduction](./Config-Development-Introduction)  
 [Creating a Pack](./Creating-a-Pack)  
 [Configuring Your Pack](./Configuring-Your-Pack)  
 

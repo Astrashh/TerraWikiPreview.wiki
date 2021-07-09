@@ -31,7 +31,7 @@ will be located, including the `DEFAULT` pack which is automatically installed w
     > **Do not under any circumstances use the /reload command, or any third party
     >plugin
     > to reload your server,** simply restart the server instead!
-        [\[Why?\]](https://madelinemiller.dev/blog/problem-with-reload/)
+        [\[Why?\]](https://matthewmiller.dev/blog/problem-with-reload/)
 
   * If you are installing the pack on a **test environment** and *debug mode* is enabled (covered in
     [Creating a Pack](./Creating-a-Pack)), you can run the command `/terra reload` to reload Terra.
@@ -66,7 +66,5 @@ will be located, including the `DEFAULT` pack which is automatically installed w
 
 #### How can I make my own pack?
 
-If you wish to work on making your own config pack, take a look at our [Creating a Pack](./Creating-a-Pack) guide which
+If you wish to work on making your own config pack, take a look at our [Config Development Introduction](./Config-Development-Introduction) which
 outlines everything you need to know to get started creating your own customized Terra worlds.
-
-[//]: # (#### What if I just want to tweak a pack?)
