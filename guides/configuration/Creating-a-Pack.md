@@ -116,11 +116,7 @@ You should now have a config file called `pack.yml` inside your pack directory, 
       - "BLOCK:minecraft:<Block ID>": 255
     ```
 
-- **Replace the placeholders** (the things surrounded by angle brackets `< >`) with the relevant information. You're free to use whatever parameters you'd like, but if you need some reference.
-
-<details>
-
-<summary>An example with each placeholder filled in, as well as some explanations for what each parameter does.</summary>
+- **Replace the placeholders** (the things surrounded by angle brackets `< >`) with the relevant information. You're free to use whatever parameters you'd like, but if you need some reference, here is an example with each placeholder filled in, as well as explanations of what each parameter does:
 
     ```yaml
     id: FIRST_BIOME
@@ -142,8 +138,6 @@ You should now have a config file called `pack.yml` inside your pack directory, 
         # In this case, Terra will generate stone everywhere there is land below Y = 255.
       - "BLOCK:minecraft:stone": 255
     ```
-
-</details>
 
 You should now have a configuration file located in the biomes folder like so `pack directory/biomes/<biome_name>.yml`, which as been filled out with the relevant information as specified above.
 
