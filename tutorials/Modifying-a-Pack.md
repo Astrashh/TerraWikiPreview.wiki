@@ -79,6 +79,8 @@ You should verify that the pack manifest is correctly nested like so:
 
 <summary><b>5.</b> <i><b>Edit the pack manifest</b> to fill out your information.</i></summary>
 
+---
+
 1. Set up an ID for your new pack:
 
     1. In your [text editor of choice](./Config-Development-Introduction#Picking-a-Text-Editor), open up `pack.yml`, found in the root directory of the new config pack.
@@ -94,26 +96,18 @@ config, as well as the `author` to your username like so:
     # Replace 'dfsek' with your username
     ```
 
-6. Configure your test server's world to use the new config as a generator:
-    1. Open `bukkit.yml` (Found in the root of the server).
-
-    2. Assign your new generator to the default world  by **adding the following lines to the
-    end of the file**:
-
-    ```yaml
-    worlds:
-      <LEVEL NAME>: # The name of this can be found in the 'server.properties' under
-                    # the 'level-name' key. By default, level-name is set to 'world'.
-        generator: Terra:EXAMPLE
-        # Replace 'EXAMPLE' with the ID of your config.
-    ```
-
-7. Stop your test server, delete the `world` folder, and start your server again. Your test server will now be using
-your new config pack!
+---
 
 </details>
 
-### Onwards
+<details>
 
-Once you have successfully set up your own Terra config pack, you may continue to the
-[Configuring Your Pack](./Configuring-Your-Pack) page, where we will cover pack configuration.
+<summary><b>6.</b> <i><b>Create a new world</b> using your new pack.</i></summary>
+
+---
+
+The steps involved in creating a new world with your new pack will differ between platforms, to find the relevant steps for each platform, please refer to the [Creating a Terra World](./Creating-a-Terra-World) guide.
+
+---
+
+</details>
