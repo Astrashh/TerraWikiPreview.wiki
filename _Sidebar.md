@@ -2,7 +2,7 @@
 
 [Home](./)  
 [Community Packs](./Community-Packs)  
-[Community Addons](./Community-Addons)  
+[Community Addons](./Addons)
 
 ###### GUIDES
 

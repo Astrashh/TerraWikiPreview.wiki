@@ -79,8 +79,6 @@ You should verify that the pack manifest is correctly nested like so:
 
 <summary><b>5.</b> <i><b>Edit the pack manifest</b> to fill out your information.</i></summary>
 
----
-
 1. Set up an ID for your new pack:
 
     1. In your [text editor of choice](./Config-Development-Introduction#Picking-a-Text-Editor), open up `pack.yml`, found in the root directory of the new config pack.
@@ -95,18 +93,21 @@ config, as well as the `author` to your username like so:
     author: dfsek
     # Replace 'dfsek' with your username
     ```
-
 ---
 
 </details>
 
 <details>
 
-<summary><b>6.</b> <i><b>Create a new world</b> using your new pack.</i></summary>
+<summary><b>6. </b> <i><b>Create a new world</b> using your new pack.</i></summary>
 
 ---
 
-The steps involved in creating a new world with your new pack will differ between platforms, to find the relevant steps for each platform, please refer to the [Creating a Terra World](./Creating-a-Terra-World) guide.
+The process of creating a new world will differ between platforms, refer to [Creating a Terra World](./Creating-a-Terra-World) for instructions for your config development platform of choice. This world will be used for previewing any changes made to your pack and should be considered disposable.
+
+You should now have a setup with a new pack duplicated from an existing one, in which you're able to make your own modifications and preview them in the world you just made.
+
+Once you're finished making your changes, you're free to treat this new pack as any other and use it for your own needs!
 
 ---
 
