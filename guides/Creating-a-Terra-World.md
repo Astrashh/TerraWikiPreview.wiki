@@ -6,7 +6,7 @@ The process of creating a Terra world differs between platforms. Please refer to
 
 * [Creating a Terra World on Bukkit](./Creating-a-Terra-World-on-Bukkit)
 
-###### [TROUBLESHOOTING WORLD SETUP](./Creating-a-Terra-World#troubleshooting-world-setup)
+###### TROUBLESHOOTING WORLD SETUP
 
 >In the case that you run into issues during the world set up process, be sure to check you have followed each step
 >correctly. Check for any errors in console and try to interpret what the issue might be.
