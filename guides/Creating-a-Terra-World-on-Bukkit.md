@@ -21,7 +21,9 @@ ID must match that of the pack ID.
 
 There are two main ways to manage worlds on a Bukkit server: using a *world
 manager* (which is a separate plugin that is designed to well.. manage worlds) - or - directly through Bukkit.
-Both methods have their own advantages which we will cover in each section. Because we are working with changes to
+Both methods have their own advantages which we will cover in each section.
+
+Because we are working with changes to
 worlds **ensure that you have made the necessary backups before making any destructive changes**! We do not recommend
 changing the generator of an *existing world*, as this will produce broken chunk borders between old and new terrain.
 
@@ -35,7 +37,7 @@ recommend simply setting the generator directly through Bukkit.
 
 If you are not using a world manager, then you will have to manually set up the generator for a world through the
 `bukkit.yml` configuration file. This file can be found within your server root (the folder that all your server files are
-contained in). Something to note is that *without a world manager, you cannot create new worlds!*. 
+contained in). Something to note is that *without a world manager, you cannot create new worlds!*
 
 #### Replacing the Default World With a Terra World
 

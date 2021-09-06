@@ -12,7 +12,7 @@ Terra will **not** be fully functional with CraftBukkit/Spigot.
 > Some important features require the use of Paper's extended API, and **will** be missing on platforms such as Spigot!
 
 If you have already installed Terra or already know how to install Bukkit plugins, you can skip to
-[Setting up a World](#setting-up-a-world).
+[Creating a Terra World on Bukkit](./Creating-a-Terra-World-on-Bukkit).
 
 ### Download & Installation
 
