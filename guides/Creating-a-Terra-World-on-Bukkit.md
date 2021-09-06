@@ -14,8 +14,9 @@ world generators.
 
 For each installed [Configuration Pack](./Config-Packs), Terra will assign a Bukkit generator ID with the format
 `Terra:<PACK ID>`. for example the default pack with the *pack ID* `DEFAULT` will have a *generator ID* of `Terra:DEFAULT`.
-The `<PACK ID>` portion of the generator ID is **case sensitive** meaning that your capitalization within the generator
-ID must match that of the pack ID.
+
+Pack IDs are **case sensitive** meaning that your capitalization within the generator
+ID must match that of the pack ID, e.g. `Terra:DEFAULT` and `Terra:default` are considered two distinct IDs.
 
 ## Setting up a Terra World
 
