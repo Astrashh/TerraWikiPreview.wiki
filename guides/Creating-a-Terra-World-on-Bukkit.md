@@ -69,7 +69,7 @@ the new generator.
         generator: Terra:DEFAULT
     ```
    
-4. Replace `<LEVEL NAME>` with the server's configured `level-name`. This can be found in the 'server.properties' file under
+4. Replace `<LEVEL NAME>` with the server's configured `level-name`. This can be found in the `server.properties` file under
    the 'level-name' key. By default, level-name is set to `world`.
 
 5. Either delete the existing world folder (the name of this folder is covered above) in your server directory, or
@@ -77,7 +77,7 @@ the new generator.
 
 6. Boot your server back up.
 
-   > Your server should re-generate the world folder during startup
+   > Your server should re-generate the world folder during startup.
 
 7. Join your server and check if your new world is using Terra world generation.
 
@@ -85,8 +85,8 @@ If you followed the steps correctly without any errors, then you have successful
 
 #### Setting up Another World
 
-If you have already done this process before and wish to set up another **existing** world with a new generator, you can
-simply add the world to the `worlds` key like so:
+If you have already done this process before and wish to set up another existing world (such as the Nether or End) with
+a new generator, you can simply add the world to the `worlds` key like so:
 
 >```diff
 > worlds:
