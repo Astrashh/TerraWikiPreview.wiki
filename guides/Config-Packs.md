@@ -33,6 +33,8 @@ Config packs are installed similarly to resource packs, which is a fairly straig
   /packs/<FOLDER>/<PACK NAME>/pack.yml
   ```
 
+* If this is not the case, reorganize the files such that the folder / archive containing the pack manifest is directly inside the packs directory, rather than being nested inside another directory.
+
 2. Once your pack is installed, load the pack on to the server by reloading Terra:
 
 * If your server is **not running**, simply startup the server.
