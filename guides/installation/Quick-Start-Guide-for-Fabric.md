@@ -3,7 +3,7 @@
 
 If you have already installed Terra or already know how to install Fabric mods, you can skip to
 [Setting up a World on a Fabric Client](./Creating-a-Terra-World-on-Fabric#setting-up-a-world-on-a-fabric-client) or 
-[Setting up a World on a Fabric server](./Creating-a-Terra-World-on-Fabric#setting-up-a-world-on-a-fabric-server).
+[Setting up a World on a Fabric Server](./Creating-a-Terra-World-on-Fabric#setting-up-a-world-on-a-fabric-server).
 
 ### Download & Installation for a Fabric client
 
@@ -25,6 +25,10 @@ installed correctly:
 
 This means that the mod has loaded successfully, and that the *default* **Configuration Pack** has been unpacked and
 loaded correctly without issues.
+
+After you have successfully installed Terra on your Fabric client, refer to
+[Setting up a World on a Fabric Client](./Creating-a-Terra-World-on-Fabric#setting-up-a-world-on-a-fabric-client) for
+further instructions.
 
 ###### TROUBLESHOOTING INSTALLATION
 
@@ -55,6 +59,10 @@ installed correctly:
 
 This means that the mod has loaded successfully, and that the *default* **Configuration Pack** has been unpacked and
 loaded correctly without issues.
+
+After you have successfully installed Terra on your Fabric server, refer to
+[Setting up a World on a Fabric Server](./Creating-a-Terra-World-on-Fabric#setting-up-a-world-on-a-fabric-server) for
+further instructions.
 
 ###### TROUBLESHOOTING INSTALLATION
 
