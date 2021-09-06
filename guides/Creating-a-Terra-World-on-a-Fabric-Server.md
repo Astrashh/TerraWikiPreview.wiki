@@ -24,7 +24,7 @@ as changing the generator of a world will produce broken chunk borders between o
        (for the default pack this would be `Terra:DEFAULT`). The config ID is **case sensitive**, e.g. `Terra:DEFAULT`
        and `Terra:default` are considered two distinct IDs.
 
-   > If the "level-type" key doesn't exist, simply add it yourself.
+   > If the `level-type` key doesn't exist, simply add it yourself.
 
 4. Either delete the existing world folder in your server directory or rename it to something else (for example `world_backup`).  
    The name of your world can be found under the 'level-name' key, also in server.properties. The default world name is 'world'.
