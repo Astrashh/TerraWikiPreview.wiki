@@ -69,8 +69,8 @@ the new generator.
         generator: Terra:DEFAULT
     ```
    
-4. Replace <LEVEL NAME> with the server's configured `level-name`. This can be found in the 'server.properties' file under
-   the 'level-name' key. By default, level-name is set to 'world'.
+4. Replace `<LEVEL NAME>` with the server's configured `level-name`. This can be found in the 'server.properties' file under
+   the 'level-name' key. By default, level-name is set to `world`.
 
 5. Either delete the existing world folder (the name of this folder is covered above) in your server directory, or
    rename it to something else (for example `world_backup`).
