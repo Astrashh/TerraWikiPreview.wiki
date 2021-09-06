@@ -20,8 +20,8 @@ ID must match that of the pack ID, e.g. `Terra:DEFAULT` and `Terra:default` are 
 
 ## Setting up a Terra World
 
-There are two main ways to manage worlds on a Bukkit server: using a *world
-manager* (which is a separate plugin that is designed to well.. manage worlds) - or - directly through Bukkit.
+There are two main ways to manage worlds on a Bukkit server: using a **world
+manager** (which is a separate plugin that is designed to well.. manage worlds), or **directly through Bukkit**.
 Both methods have their own advantages which we will cover in each section.
 
 Because we are working with changes to
