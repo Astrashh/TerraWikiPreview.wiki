@@ -30,9 +30,7 @@ There are two main ways to manage worlds on a Bukkit server: using a *world
 manager* (which is a separate plugin that is designed to well.. manage worlds) - or - directly through Bukkit.
 Both methods have their own advantages which we will cover in each section.
 
-###### TIP
-
->Terra comes pre-packaged with a default pack, which does not require a download/install. **If this is your first time
+Terra comes pre-packaged with a default pack, which does not require a download/install. **If this is your first time
 using Terra** then we suggest using the default, which uses the ID `DEFAULT`.
 
 ### Setting a Generator Through directly through Bukkit
