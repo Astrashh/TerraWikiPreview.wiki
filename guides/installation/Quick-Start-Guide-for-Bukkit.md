@@ -39,6 +39,10 @@ installed correctly:
 This means that the plugin has loaded successfully, and that the *default* **Configuration Pack** has been unpacked and
 loaded correctly without issues.
 
+After you have successfully installed Terra on your Bukkit server, refer to
+[Creating a Terra World on Bukkit](./Creating-a-Terra-World-on-Bukkit) for
+further instructions.
+
 ###### TROUBLESHOOTING INSTALLATION
 
 >If the plugin, or `DEFAULT` pack failed to load, console will display an error message outlining what went wrong. Be
