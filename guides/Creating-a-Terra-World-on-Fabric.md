@@ -1,4 +1,4 @@
-### Setting up a World on a Fabric client
+### Setting up a World on a Fabric Client
 
 These instructions are intended for setting up a Terra world for Fabric singleplayer.
 
@@ -25,7 +25,7 @@ If you followed the steps correctly without any errors, then you have successful
 >shoot us a message on our [Discord server](https://discord.gg/PXUEbbF) and provide any relevant information and or
 >full server logs!
 
-### Setting up a World on a Fabric server
+### Setting up a World on a Fabric Server
 
 Here we will be replacing the server's default world with a new Terra world.
 Because we are working with changes to worlds **ensure that you have made the necessary backups before making any destructive
