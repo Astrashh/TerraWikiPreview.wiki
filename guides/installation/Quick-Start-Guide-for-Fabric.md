@@ -2,8 +2,8 @@
 > guides on other platforms.
 
 If you have already installed Terra or already know how to install Fabric mods, you can skip to
-[Setting up a World on a Fabric Client](./Creating-a-Terra-World-on-Fabric#setting-up-a-world-on-a-fabric-client) or 
-[Setting up a World on a Fabric Server](./Creating-a-Terra-World-on-Fabric#setting-up-a-world-on-a-fabric-server).
+[Setting up a World on a Fabric Client](./Creating-a-Terra-World-on-a-Fabric-Client) or 
+[Setting up a World on a Fabric Server](./Creating-a-Terra-World-on-a-Fabric-Server).
 
 ### Download & Installation for a Fabric client
 
