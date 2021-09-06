@@ -24,12 +24,12 @@ your Minecraft client or server directory.
 
 4. Once minecraft has loaded, check your logs for the following line to ensure everything has been installed correctly:
    
-  ```none
-  [XX:XX:XX] [main/INFO]: Loaded config pack "DEFAULT" vX.X.X by dfsek in XXXX.XXms.
-  ```
+    ```none
+    [XX:XX:XX] [main/INFO]: Loaded config pack "DEFAULT" vX.X.X by dfsek in XXXX.XXms.
+    ```
 
-  This means that the mod has loaded successfully, and that the *default* **Configuration Pack** has been unpacked and
-  loaded correctly without issues.
+    This means that the mod has loaded successfully, and that the *default* **Configuration Pack** has been unpacked and
+    loaded correctly without issues.
 
 After you have successfully installed Terra, refer to the relevant guide for how to set up a Terra world:
 
