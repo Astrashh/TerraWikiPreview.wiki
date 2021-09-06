@@ -1,25 +1,21 @@
 ## How Bukkit handles Terra worlds
 
-In the Bukkit version of Terra, world management is delegated to Bukkit, meaning that generators are configured via Bukkit or a world management plugin, **not** in Terra.
+In the Bukkit version of Terra, world management is delegated to Bukkit, meaning that generators are configured via
+Bukkit or a world management plugin, **not** in Terra.
 
 Bukkit uses the concept of *generator ID*s to dictate which worlds will use what generators, which is what this guide
 will be centered around configuring.
 
-###### NOTE
-
-> With bukkit, a singular world does not refer collectively to the Overworld, Nether, and End. Instead, each dimension
-> is considered a separate world. Because of this each world and by extension each dimension can be assigned different
-> world generators.
+With bukkit, a singular world does not refer collectively to the Overworld, Nether, and End. Instead, each dimension
+is considered a separate world. Because of this each world and by extension each dimension can be assigned different
+world generators.
 
 ### The Generator ID Format
 
-For each [Configuration Pack](./Config-Packs), Terra will assign a Bukkit generator ID with the format
+For each installed [Configuration Pack](./Config-Packs), Terra will assign a Bukkit generator ID with the format
 `Terra:<PACK ID>`. for example the default pack with the *pack ID* `DEFAULT` will have a *generator ID* of `Terra:DEFAULT`.
-
-###### NOTE
-
->The `<PACK ID>` portion of the generator ID is **case sensitive** meaning that your capitalization within the generator
-ID must match that of the pack ID!
+The `<PACK ID>` portion of the generator ID is **case sensitive** meaning that your capitalization within the generator
+ID must match that of the pack ID.
 
 ## Setting up a Terra World
 
@@ -32,7 +28,8 @@ changing the generator of an *existing world*, as this will produce broken chunk
 #### First Time Users
 
 Terra comes pre-packaged with a default pack, which does not require a download/install. **If this is your first time
-using Terra** then we suggest using the default, which uses the pack ID `DEFAULT`.
+using Terra** then we suggest using the default pack, which uses the pack ID `DEFAULT`. For a basic world setup, we
+recommend simply setting the generator directly through Bukkit.
 
 ### Setting a Generator Through directly through Bukkit
 
@@ -45,12 +42,10 @@ contained in). Something to note is that *without a world manager, you cannot cr
 Here we will be replacing the server's default world with new world configured through the Bukkit config to use Terra as
 the new generator. 
 
-
-
 >If you would like to use a world manager like Multiverse Core to create a world instead of manually setting it as
 >outlined here, please refer to [Creating a Terra World](./Creating-a-Terra-World).
 
-#### Procedure
+##### Procedure
 
 1. Ensure your server is not running.
 
@@ -59,12 +54,11 @@ the new generator.
    >*If you're using a fresh server you won't need to worry about this*!
 
 3. Configure your server's world to use the new config as a generator:
+   
     1. Navigate to the `bukkit.yml` file which is also contained within your server directory, and open it with any text
        editor.
 
-    1. Assign your new generator to the default world by **adding the following
-       lines to the
-       end of the file**:
+    2. Assign your new generator to the default world by **adding the following lines to the end of the file**:
 
     ```yaml
     worlds:
@@ -84,27 +78,10 @@ the new generator.
 
 If you followed the steps correctly without any errors, then you have successfully set up a server with Terra!
 
-####
+#### Setting up Another World
 
-The process of setting up  goes as follows:
-
-1. Stop your server if it is already running.
-
-2. Open the `bukkit.yml` file with any text editor.
-
-3. **Add** the following lines to the end of the file, replacing the placeholders with the relevant information:
-
-    ```yaml
-    worlds:
-      <WORLD NAME>: # The name of the world folder.
-        generator: <GENERATOR ID> # Specifying the generator Bukkit should use for the world.
-                                  # For example the default pack would be Terra:DEFAULT
-    ```
-
-4. Start your server.
-
-If you have already done this process before and wish to set up an existing world with a new generator, you can simply add the world to
-the `worlds` key like so:
+If you have already done this process before and wish to set up another **existing** world with a new generator, you can
+simply add the world to the `worlds` key like so:
 
 >```diff
 > worlds:
@@ -160,10 +137,4 @@ a Terra generator using the pack with ID `EXAMPLE`:
 >Again you are unable to set up a world successfully, and have attempted to fix any issues yourself, please feel free to
 >shoot us a message on our [Discord server](https://discord.gg/PXUEbbF) and provide any relevant information and or
 >full server logs!
-
-
-
-
-### Setting up a World
-
 
