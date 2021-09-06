@@ -3,8 +3,8 @@
 
 This guide covers the installation of Terra for both client and server versions of Fabric.
 
-If you have already installed Terra or already know how to install Fabric mods, you can skip to the world setup guide for
-your relevant setup:
+If you have already installed Terra or already know how to install Fabric mods, you can skip to the world setup guide
+for your relevant setup:
 
 * [Setting up a World on a Fabric Client](./Creating-a-Terra-World-on-a-Fabric-Client)
 
@@ -18,7 +18,8 @@ your relevant setup:
 2. Once you have downloaded the `.jar` file from Modrinth, simply place the file into your `mods` folder located inside 
 your Minecraft client or server directory.
 
-  > Make sure you grab the correct version! Don't get the file named forge, or the file listed for a different minecraft version.
+  > Make sure you grab the correct version! Don't get the file named forge, or the file listed for a different minecraft
+  > version.
 
 3. Once the mod has been installed, start your client or server.
 
