@@ -65,19 +65,21 @@ the new generator.
 
     ```yaml
     worlds:
-      <LEVEL NAME>: # The name of this can be found in the 'server.properties' file under
-                    # the 'level-name' key. By default, level-name is set to 'world'.
+      <LEVEL NAME>:
         generator: Terra:DEFAULT
     ```
+   
+4. Replace <LEVEL NAME> with the server's configured `level-name`. This can be found in the 'server.properties' file under
+   the 'level-name' key. By default, level-name is set to 'world'.
 
-4. Either delete the existing world folder (the name of this folder is covered above) in your server directory, or
+5. Either delete the existing world folder (the name of this folder is covered above) in your server directory, or
    rename it to something else (for example `world_backup`).
 
-5. Boot your server back up.
+6. Boot your server back up.
 
    > Your server should re-generate the world folder during startup
 
-6. Join your server and check if your new world is using Terra world generation.
+7. Join your server and check if your new world is using Terra world generation.
 
 If you followed the steps correctly without any errors, then you have successfully set up a server with Terra!
 
