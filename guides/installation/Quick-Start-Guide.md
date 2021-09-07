@@ -1,7 +1,8 @@
 ### Preface
 
 Terra's platform-agnostic API allows us to seamlessly support many Minecraft modding platforms.
-Terra currently supports [Fabric](https://fabricmc.net) and the [Bukkit](https://dev.bukkit.org) ecosystem.
+The currently supported platfoms include [Fabric](https://fabricmc.net) and the [Bukkit](https://dev.bukkit.org) ecosystem. In regards to Bukkit, we offically support [Paper](https://papermc.io)+ implementations only, including but not limited to [Airplane](https://airplane.gg) and [Purpur](https://purpur.pl3x.net). 
+
 
 If you have already decided on which platform you wish to use, simply choose the quick
 start guide for your platform:
