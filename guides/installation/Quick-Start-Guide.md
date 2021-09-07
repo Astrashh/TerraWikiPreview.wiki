@@ -11,6 +11,8 @@ start guide for your platform:
 
 * [Bukkit](./Quick-Start-Guide-for-Bukkit)
 
+---
+
 ### Choosing a Platform
 
 If you have not yet decided on a platform, read this section to choose one.
