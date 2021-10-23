@@ -151,16 +151,17 @@ being able to generate the exact same world* provided we use the same seed.
 > share the same random configuration of bedrock.
 
 Within Terra, all samplers use a combination of the world seed and a value called **salt**, to determine its own seed.
-Salt is a number you specify when defining noise configurations, and simply gets added to the world seed. This allows
-individual noise configurations to use new sets of output values, while sharing the same base noise sampler.
+Salt is a number you can specify when defining noise sampler configurations, and simply gets added to the world seed.
+This allows multiple noise samplers to produce different sets of output values, while sharing the same noise algorithm.
 
 ### Flavors of Noise
 
 There are many variants and implementations of noise samplers, such as our *white noise* sampler above. Each has their
 own quirks, behaviors, and applications, however in general they all follow the same basic principles outlined here. We
-will cover a couple of these variants later down the line, including samplers that don't necessarily produce 'noise'.
+will cover a couple of these variants later down the line, including samplers that don't necessarily produce 'noise'
+on their own.
 
-Here is a small list of notable noise algorithms that are commonly used in Terra:
+Here is a small list of notable noise algorithms that are commonly used in Terra noise samplers:
 
 * Simplex Noise
 * Cellular / Voronoi / Worley Noise
@@ -384,9 +385,13 @@ biomes:
 
 So far, we have defined the concept of a '*noise* sampler' as something that takes numerical inputs and a seed, and
 produces a numerical output dubbed 'noise'. We can make a more generalized definition of a **sampler** that encapsulates
-noise samplers: A function that takes a [seed](#seeds) and [dimensional coordinates](#multidimensional-sampling), and
-outputs a numerical value. In a practical sense, samplers provide a way of mapping a set of world coordinates in any
-given world (based on the seed) to a numerical value.
+noise samplers:
+
+**A sampler is a function that takes a [seed](#seeds) and [dimensional coordinates](#multidimensional-sampling), and
+outputs a numerical value.**
+
+In a practical sense, samplers provide a way of mapping a set of world coordinates in any given world (based on the
+seed) to a numerical value.
 
 ###### CATEGORIZATION OF SAMPLERS
 
