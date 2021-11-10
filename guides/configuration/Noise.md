@@ -67,14 +67,14 @@ sampler implementation of a noise algorithm called [*white noise*](https://en.wi
 generate some values with it. Explaining how exactly our *white noise* sampler produces these values is outside the
 scope of this guide, however is not essential in understanding the general idea.
 
- We will perform a couple samples with our sampler, using numbers 1 - 10 as an input, and record the outputs as both a
- number and a shade from black to white. **Conventionally, the values outputted by a noise sampler will be within a
- range of -1 to 1.** We can visualize the relationship between the value and shade on a number line as such:
+We will perform a couple samples with our sampler, using numbers 1 - 10 as an input, and record the outputs as both a
+number and a shade from black to white. **Conventionally, the values outputted by a noise sampler will be within a
+range of -1 to 1.** We can visualize the relationship between the value and shade on a number line as such:
 
- <img src="images/noise/basic_example-04.png" width="75%">
+<img src="images/noise/basic_example-04.png" width="75%">
 
- We will also round the output to one decimal place for simplicity. *(Typical outputs will produce decimals with
- **much higher** precision than just one decimal place!)*
+We will also round the output to one decimal place for simplicity. *(Typical outputs will produce decimals with
+**much higher** precision than just one decimal place!)*
 
 ###### MODEL
 
@@ -158,8 +158,8 @@ This allows multiple noise samplers to produce different sets of output values, 
 
 There are many variants and implementations of noise samplers, such as our *white noise* sampler above. Each has their
 own quirks, behaviors, and applications, however in general they all follow the same basic principles outlined here. We
-will cover a couple of these variants later down the line, including samplers that don't necessarily produce 'noise'
-on their own.
+will cover a couple of these variants later down the line, including samplers that don't necessarily produce random
+'noise' on their own.
 
 Here is a small list of notable noise algorithms that are commonly used in Terra noise samplers:
 
@@ -391,7 +391,7 @@ noise samplers:
 outputs a numerical value.**
 
 In a practical sense, samplers provide a way of mapping a set of world coordinates in any given world (based on the
-seed) to a numerical value.
+seed) to a set of numerical values.
 
 ###### CATEGORIZATION OF SAMPLERS
 
@@ -518,9 +518,9 @@ The driving math behind frequency is very simple: *multiply the input coordinate
 frequency*. Here is a model of the process:
 
 ```none
-┌──────────────────┐                     ┌─────────┐   ┌───────────────────┐
-│ Input parameters │          ╭──────┬ → > Sampler > → │ Randomized output │
-├──────────────────┤          │      │   └─────────┘   └───────────────────┘
+┌──────────────────┐                     ┌─────────┐   ┌────────┐
+│ Input parameters │          ╭──────┬ → > Sampler > → │ Output │
+├──────────────────┤          │      │   └─────────┘   └────────┘
 │ - Seed           > ─────────╯      │
 │ - Frequency      > ─────────╮      │
 | - Input 1 (X)    > → X * Frequency ┤
@@ -552,7 +552,7 @@ thought of as applying a scale transformation to the coordinate space of the wor
 
 To get a better idea of how sampler configs get used in packs, Here is what one looks like in the context of a
 [palette configuration](./Palette-Configuration). The sampler config is highlighted in green, and the key it's defined
-under is highlighted in yellow.
+under is highlighted in orange.
 
 ```diff
 id: DIRTY_GRASS
@@ -573,8 +573,8 @@ layers:
     materials: "minecraft:stone"
 ```
 
-The usage of noise here controls the arrangement of the [weighted pool](./Weighted-Pools) of materials highlighted in
-red. To get a better idea of the relationship, here is a screenshot of a biome which uses the above palette
+The usage of noise here controls the arrangement of the [weighted pool](./Weighted-Pools) of materials (highlighted in
+red). To get a better idea of the relationship, here is a screenshot of a biome which uses the above palette
 configuration:
 
 <img src="images/noise/palette_example.png" width="75%">
@@ -589,7 +589,7 @@ In some situations, [coherent noise](#coherent-noise) on its own may be far too 
 '*realistic*' results. Looking at the images above, you may notice plain simplex is quite *blobby*, which may not be
 desired for applications where more detail is required. This is where **fractalizers** come in handy.
 
-The basic premise of fractalization is that we can produce more detail by combining multiple of the same sampler
+The premise of fractalization is that we can produce more detail by combining the outputs of multiple of the same sampler
 together, where each successive sampler (called an **octave**) has a higher [frequency](#frequency) and a scaled down
 output value (making it contribute less to the final overall output). This process of progressively stacking
 incrementally smaller layers to produce a [fractal](https://en.wikipedia.org/wiki/Fractal) effect is referred to
@@ -614,7 +614,7 @@ about the exact math behind how each octave gets stacked, as Terra will handle a
 
 ###### IN A SAMPLER CONFIG
 
-When fractalizing sampler configs, we define the fractalizer as *its own sampler config*, which takes *another sampler
+When fractalizing sampler configs, we define the fractalizer as *its own sampler config*, which takes *the target sampler
 config* as a parameter. The syntax for this is as follows:
 
 ```yaml
@@ -623,10 +623,10 @@ function:
   type: ... # Sampler config to be fractalized
 ```
 
-As you can see, we have the base sampler config for our fractalizer, and a second sampler config *nested* inside under
-the `function` key. The `function` key is the only **required** parameter for all fractalizers.
+As you can see, we have a fractalizer as the 'top level' sampler config, and a second sampler config *nested* inside
+under the `function` key. The `function` key is the only **required** parameter for all fractalizers.
 
-Based on this template, we can create a real sampler config. Let's use the `fBm` fractalizer, with an input sampler of
+We can create a real sampler config based on this template - Let's use the `fBm` fractalizer, with an input sampler of
 `type` `OpenSimplex2`:
 
 ```yaml
@@ -635,7 +635,7 @@ function:
   type: OpenSimplex2
 ```
 
-Pretty simple, all we've done is passed some *simplex noise* into the *fBm* function. Fractalizers have a couple
+Pretty simple, all we've done is passed some *simplex noise* into the *fBm* sampler. Fractalizers have a couple
 additional parameters, including `octaves`, `lacunarity`, and `gain`. Here is another example config with those
 parameters already defined:
 
@@ -648,17 +648,17 @@ lacunarity: 2
 gain: 0.75
 ```
 
-Feel free to preview this config in the [Noise Tool](#noise-tool), and have an experiment with each parameter to see
-what they all do. To see all available fractalizers and their parameters, please refer to the
+Feel free to preview this sampler config in the [Noise Tool](#noise-tool), and have an experiment with each parameter to
+see what they all do. To see all available fractalizers and their parameters, please refer to the
 [Noise Configuration](./Noise-Options) documentation.
 
 ### Domain Warping
 
 <img src="images/noise/splashes/overwarped.png" width="100%">
 
-Similar to fractalization, domain warping involves manipulating the input *aka the **domain***, before it's passed into
-the sampler. More specifically, the domain of a sampler will be warped via translation by the output of a secondary
-warping sampler.
+Similar to fractalization, domain warping involves manipulating the input coordinates *aka the **domain***, before it's
+passed into the sampler. More specifically, the domain of a sampler will be warped via translation by the output of a
+secondary warping sampler.
 
 To demonstrate domain warping more clearly, let's take a 64 x 64 square of samples in a space. Our sampler *to be
 warped* will be a checkerboard pattern, and our *warping sampler* will be some basic simplex noise.
@@ -667,7 +667,7 @@ warped* will be a checkerboard pattern, and our *warping sampler* will be some b
 
 <img src="images/noise/domainwarp/simplex_warp.png" width="25%">
 
-When domain warping the checker board sampler by the simplex we get the following result:
+When domain warping the checkerboard sampler by the simplex sampler we get the following result:
 
 <img src="images/noise/domainwarp/checkerboard_warped.png" width="35%">
 
@@ -677,7 +677,7 @@ As you can see, our once perfectly square boxes have been contorted out of shape
 
 To use domain warping, we will need to set the sampler `type` to `DomainWarp`, and specify two additional required keys
 `function` and `warp`. As you may have already guessed, both `function` and `warp` need to be set to sampler configs,
-similar to how [fractalizers](#fractal-noise) take a sampler as a parameter:
+similar to how [fractalizers](#fractalization) take a sampler as a parameter:
 
 ```yaml
 type: DomainWarp
@@ -727,6 +727,10 @@ To get an in depth understanding of what's happening, let's explain the formula 
 > translation produced by `warp_sampler` will be, which gives us the final formula:
 > 
 >     `sampler(domain + warp_sampler(domain) * amplitude)`
+> 
+> A detail to note is that there will typically be several copies of `warp_sampler` for each coordinate for the domain,
+> where each copy is just salted differently. Without this, each coordinate would be warped by the same value, resulting
+> in translating each axis equally, resulting in anisotropy.
 
 </details>
 
